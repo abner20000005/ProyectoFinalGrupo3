@@ -12,6 +12,7 @@
         <Button Width="169" Height="40" Content="Prueba Samadi"/>
         <Button Width="169" Height="40" Content="Prueba Emilson"/>
         <Button Width="169" Height="40" Content="Prueba Carlos"/>
+        <Button Width="169" Height="40" Content="Prueba WILMER"/>
 
     </DockPanel>
 </Window>
