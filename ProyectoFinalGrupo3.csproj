@@ -33,8 +33,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="DTO\" />
-    <Folder Include="Repositories\" />
     <Folder Include="Services\" />
     <Folder Include="Views\" />
   </ItemGroup>
