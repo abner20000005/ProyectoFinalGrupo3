@@ -1,5 +1,10 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+using ProyectoFinalGrupo3.Data;
+using ProyectoFinalGrupo3.Repositories;
+using ProyectoFinalGrupo3.Services;
 using System.Configuration;
 using System.Data;
 using System.Windows;
@@ -15,6 +20,10 @@ namespace ProyectoFinalGrupo3
         public App()
         {
             var builder = Host.CreateApplicationBuilder();
+            builder.Services.AddDbContextFactory<AlquilerDbContext>(o => o.UseSqlServer(builder.Configuration.GetConnectionString("Inventario")));
+            builder.Services.AddTransient<MainWindow>();
+            builder.Services.AddSingleton<IDevolucionRepository, DevolucionRepository>();
+            builder.Services.AddSingleton<IDevolucionService, DevolucionService>();
             _host = builder.Build();
         }
         private async void OnStartup(object sender, StartupEventArgs e)
