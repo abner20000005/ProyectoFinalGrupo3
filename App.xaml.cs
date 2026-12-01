@@ -5,6 +5,8 @@ using Microsoft.Extensions.Hosting;
 using ProyectoFinalGrupo3.Data;
 using ProyectoFinalGrupo3.Repositories;
 using ProyectoFinalGrupo3.Services;
+using ProyectoFinalGrupo3.ViewModels;
+using ProyectoFinalGrupo3.Views;
 using System.Configuration;
 using System.Data;
 using System.Windows;
@@ -22,6 +24,8 @@ namespace ProyectoFinalGrupo3
             var builder = Host.CreateApplicationBuilder();
             builder.Services.AddDbContextFactory<AlquilerDbContext>(o => o.UseSqlServer(builder.Configuration.GetConnectionString("Inventario")));
             builder.Services.AddTransient<MainWindow>();
+            builder.Services.AddTransient<DevolucionesViewModel>();
+            builder.Services.AddTransient<DevolucionesView>();
             builder.Services.AddSingleton<IDevolucionRepository, DevolucionRepository>();
             builder.Services.AddSingleton<IDevolucionService, DevolucionService>();
             _host = builder.Build();
