@@ -16,7 +16,7 @@ namespace ProyectoFinalGrupo3.Views
     /// <summary>
     /// Lógica de interacción para DevolucionesView.xaml
     /// </summary>
-    public partial class DevolucionesView : UserControl
+    public partial class DevolucionesView : Window
     {
         public DevolucionesView()
         {

@@ -34,6 +34,9 @@ namespace ProyectoFinalGrupo3
         {
             await _host.StartAsync();
             var main = _host.Services
+
+            //Si necesitan ejecutar su pantalla View,
+            //Cambien el nombre de MainWindow al nombre de su pantalla
             .GetRequiredService<MainWindow>();
             main.Show();
         }
