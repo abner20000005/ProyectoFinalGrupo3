@@ -16,5 +16,7 @@ namespace ProyectoFinalGrupo3.DTO
         public decimal TotalCargoRetraso { get; set; }
         public string DesgloseRetraso { get; set; } = string.Empty;
         public string EstadoAlquiler { get; set; } = string.Empty;
+        public string NombreEquipo { get; init; } = string.Empty;
+        public int CantidadDisponibleActual { get; init; }
     }
 }
