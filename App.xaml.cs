@@ -37,7 +37,7 @@ namespace ProyectoFinalGrupo3
 
             //Si necesitan ejecutar su pantalla View,
             //Cambien el nombre de MainWindow al nombre de su pantalla
-            .GetRequiredService<MainWindow>();
+            .GetRequiredService<DevolucionesView>();
             main.Show();
         }
         private async void OnExit(object sender, ExitEventArgs e)
