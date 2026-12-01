@@ -1,0 +1,513 @@
+﻿<UserControl x:Class="ProyectoFinalGrupo3.Views.EquipoView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d"
+             d:DesignHeight="750"
+             d:DesignWidth="1200"
+             FontFamily="Segoe UI"
+             Background="#F1F5F9">
+
+    <UserControl.Resources>
+
+        <!-- Estilo de botones -->
+        <Style x:Key="BotonPrincipal" TargetType="Button">
+            <Setter Property="Background" Value="#2563EB"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="16,10"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Borde"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="6"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Borde"
+                                        Property="Opacity"
+                                        Value="0.85"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Borde"
+                                        Property="Opacity"
+                                        Value="0.45"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Botones secundarios -->
+        <Style x:Key="BotonSecundario"
+               TargetType="Button"
+               BasedOn="{StaticResource BotonPrincipal}">
+            <Setter Property="Background" Value="#E2E8F0"/>
+            <Setter Property="Foreground" Value="#334155"/>
+        </Style>
+
+        <!-- Campos de texto -->
+        <Style TargetType="TextBox">
+            <Setter Property="Height" Value="34"/>
+            <Setter Property="Padding" Value="8,5"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="BorderBrush" Value="#CBD5E1"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+
+        <!-- Listas desplegables -->
+        <Style TargetType="ComboBox">
+            <Setter Property="Height" Value="34"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Padding" Value="6"/>
+            <Setter Property="BorderBrush" Value="#CBD5E1"/>
+        </Style>
+
+        <!-- Etiquetas -->
+        <Style x:Key="Etiqueta" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#334155"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Margin" Value="0,0,0,5"/>
+        </Style>
+
+    </UserControl.Resources>
+
+    <Grid Margin="24">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- ENCABEZADO -->
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,18">
+
+            <TextBlock Text="Catálogo de equipos"
+                       FontSize="28"
+                       FontWeight="Bold"
+                       Foreground="#0F172A"/>
+
+            <TextBlock
+                Text="Administra los equipos audiovisuales, tarifas y disponibilidad."
+                FontSize="14"
+                Foreground="#64748B"
+                Margin="0,5,0,0"/>
+
+        </StackPanel>
+
+        <!-- BOTONES SUPERIORES -->
+
+        <WrapPanel Grid.Row="1" Margin="0,0,0,18">
+
+            <Button Content="Importar Excel"
+                    Style="{StaticResource BotonSecundario}"
+                    Margin="0,0,10,0"
+                    IsEnabled="False"/>
+
+            <Button Content="Exportar Excel"
+                    Style="{StaticResource BotonSecundario}"
+                    Margin="0,0,10,0"
+                    IsEnabled="False"/>
+
+            <Button Content="Descargar plantilla"
+                    Style="{StaticResource BotonSecundario}"
+                    Margin="0,0,10,0"
+                    IsEnabled="False"/>
+
+            <Button Content="+ Nuevo equipo"
+                    Style="{StaticResource BotonPrincipal}"
+                    Command="{Binding LimpiarCommand}"
+                    Margin="0,0,10,0"/>
+
+            <Button Content="Actualizar lista"
+                    Style="{StaticResource BotonSecundario}"
+                    Command="{Binding CargarCommand}"/>
+
+        </WrapPanel>
+
+        <!-- FILTROS DE BUSQUEDA -->
+
+        <Border Grid.Row="2"
+                Background="White"
+                CornerRadius="8"
+                BorderBrush="#E2E8F0"
+                BorderThickness="1"
+                Padding="16"
+                Margin="0,0,0,18">
+
+            <Grid>
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="2*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0"
+                            Margin="0,0,12,0">
+
+                    <TextBlock Text="Buscar por código o nombre"
+                               Style="{StaticResource Etiqueta}"/>
+
+                    <TextBox Text="{Binding TextoBusqueda,
+                                    UpdateSourceTrigger=PropertyChanged}"/>
+
+                </StackPanel>
+
+                <StackPanel Grid.Column="1"
+                            Margin="0,0,12,0">
+
+                    <TextBlock Text="Categoría"
+                               Style="{StaticResource Etiqueta}"/>
+
+                    <ComboBox ItemsSource="{Binding CategoriasFiltro}"
+                              DisplayMemberPath="Nombre"
+                              SelectedValuePath="Id"
+                              SelectedValue="{Binding CategoriaFiltroId}"/>
+
+                </StackPanel>
+
+                <StackPanel Grid.Column="2"
+                            Margin="0,0,12,0">
+
+                    <TextBlock Text="Estado"
+                               Style="{StaticResource Etiqueta}"/>
+
+                    <ComboBox ItemsSource="{Binding EstadosFiltro}"
+                              SelectedItem="{Binding EstadoFiltro}"/>
+
+                </StackPanel>
+
+                <Button Grid.Column="3"
+                        Content="Limpiar filtros"
+                        Style="{StaticResource BotonSecundario}"
+                        Command="{Binding LimpiarFiltrosCommand}"
+                        VerticalAlignment="Bottom"/>
+
+            </Grid>
+
+        </Border>
+
+        <!-- TABLA Y FORMULARIO -->
+
+        <Grid Grid.Row="3">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="16"/>
+                <ColumnDefinition Width="280"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- TABLA DE EQUIPOS -->
+
+            <Border Grid.Column="0"
+                    Background="White"
+                    CornerRadius="8"
+                    BorderBrush="#E2E8F0"
+                    BorderThickness="1"
+                    Padding="14">
+
+                <Grid>
+
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0"
+                               Text="Equipos registrados"
+                               FontSize="17"
+                               FontWeight="SemiBold"
+                               Foreground="#0F172A"
+                               Margin="0,0,0,14"/>
+
+                    <DataGrid Grid.Row="1"
+                              ItemsSource="{Binding Equipos}"
+                              SelectedItem="{Binding SelectedEquipo}"
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True"
+                              CanUserAddRows="False"
+                              CanUserDeleteRows="False"
+                              SelectionMode="Single"
+                              SelectionUnit="FullRow"
+                              HeadersVisibility="Column"
+                              GridLinesVisibility="Horizontal"
+                              HorizontalGridLinesBrush="#E2E8F0"
+                              Background="White"
+                              BorderThickness="0"
+                              RowHeight="42"
+                              ColumnHeaderHeight="40"
+                              AlternatingRowBackground="#F8FAFC"
+                              FontSize="12">
+
+                        <DataGrid.ColumnHeaderStyle>
+                            <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="Background"
+                                        Value="#E2E8F0"/>
+                                <Setter Property="Foreground"
+                                        Value="#334155"/>
+                                <Setter Property="FontWeight"
+                                        Value="SemiBold"/>
+                                <Setter Property="Padding"
+                                        Value="8"/>
+                            </Style>
+                        </DataGrid.ColumnHeaderStyle>
+
+                        <DataGrid.Columns>
+
+                            <DataGridTextColumn
+                                Header="Código"
+                                Binding="{Binding Codigo}"
+                                Width="85"/>
+
+                            <DataGridTextColumn
+                                Header="Nombre"
+                                Binding="{Binding Nombre}"
+                                Width="*"
+                                MinWidth="120"/>
+
+                            <DataGridTextColumn
+                                Header="Categoría"
+                                Binding="{Binding Categoria}"
+                                Width="110"/>
+
+                            <DataGridTextColumn
+                                Header="Tarifa/día"
+                                Binding="{Binding TarifaDiaria,
+                                          StringFormat='L {0:N2}'}"
+                                Width="95"/>
+
+                            <DataGridTextColumn
+                                Header="Total"
+                                Binding="{Binding CantidadTotal}"
+                                Width="55"/>
+
+                            <DataGridTextColumn
+                                Header="Disp."
+                                Binding="{Binding CantidadDisponible}"
+                                Width="55"/>
+
+                            <DataGridTemplateColumn
+                                Header="Estado"
+                                Width="90">
+
+                                <DataGridTemplateColumn.CellTemplate>
+
+                                    <DataTemplate>
+
+                                        <Border CornerRadius="5"
+                                                Padding="6,4"
+                                                Margin="5"
+                                                HorizontalAlignment="Center">
+
+                                            <Border.Style>
+                                                <Style TargetType="Border">
+                                                    <Setter Property="Background"
+                                                            Value="#FEE2E2"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding Activo}"
+                                                                     Value="True">
+                                                            <Setter Property="Background"
+                                                                    Value="#DCFCE7"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Border.Style>
+
+                                            <TextBlock FontSize="11"
+                                                       FontWeight="SemiBold">
+
+                                                <TextBlock.Style>
+                                                    <Style TargetType="TextBlock">
+
+                                                        <Setter Property="Text"
+                                                                Value="Inactivo"/>
+
+                                                        <Setter Property="Foreground"
+                                                                Value="#991B1B"/>
+
+                                                        <Style.Triggers>
+
+                                                            <DataTrigger Binding="{Binding Activo}"
+                                                                         Value="True">
+
+                                                                <Setter Property="Text"
+                                                                        Value="Activo"/>
+
+                                                                <Setter Property="Foreground"
+                                                                        Value="#166534"/>
+
+                                                            </DataTrigger>
+
+                                                        </Style.Triggers>
+
+                                                    </Style>
+                                                </TextBlock.Style>
+
+                                            </TextBlock>
+
+                                        </Border>
+
+                                    </DataTemplate>
+
+                                </DataGridTemplateColumn.CellTemplate>
+
+                            </DataGridTemplateColumn>
+
+                        </DataGrid.Columns>
+
+                    </DataGrid>
+
+                    <TextBlock Grid.Row="2"
+                               Text="{Binding Equipos.Count,
+                                      StringFormat='Equipos encontrados: {0}'}"
+                               Foreground="#64748B"
+                               FontSize="12"
+                               Margin="0,12,0,0"/>
+
+                </Grid>
+
+            </Border>
+
+            <!-- FORMULARIO DE REGISTRO Y EDICION -->
+
+            <Border Grid.Column="2"
+                    Background="White"
+                    CornerRadius="8"
+                    BorderBrush="#E2E8F0"
+                    BorderThickness="1"
+                    Padding="18">
+
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+
+                    <StackPanel>
+
+                        <TextBlock Text="Datos del equipo"
+                                   FontSize="18"
+                                   FontWeight="SemiBold"
+                                   Foreground="#0F172A"/>
+
+                        <TextBlock
+                            Text="Registra o modifica un equipo."
+                            Foreground="#64748B"
+                            FontSize="12"
+                            Margin="0,5,0,20"/>
+
+                        <TextBlock Text="Código"
+                                   Style="{StaticResource Etiqueta}"/>
+
+                        <TextBox Text="{Binding Codigo,
+                                        UpdateSourceTrigger=PropertyChanged}"
+                                 MaxLength="20"
+                                 Margin="0,0,0,14"/>
+
+                        <TextBlock Text="Nombre del equipo"
+                                   Style="{StaticResource Etiqueta}"/>
+
+                        <TextBox Text="{Binding Nombre,
+                                        UpdateSourceTrigger=PropertyChanged}"
+                                 MaxLength="120"
+                                 Margin="0,0,0,14"/>
+
+                        <TextBlock Text="Categoría"
+                                   Style="{StaticResource Etiqueta}"/>
+
+                        <ComboBox ItemsSource="{Binding Categorias}"
+                                  DisplayMemberPath="Nombre"
+                                  SelectedValuePath="Id"
+                                  SelectedValue="{Binding CategoriaId}"
+                                  Margin="0,0,0,14"/>
+
+                        <TextBlock Text="Tarifa diaria (L)"
+                                   Style="{StaticResource Etiqueta}"/>
+
+                        <TextBox Text="{Binding TarifaTexto,
+                                        UpdateSourceTrigger=PropertyChanged}"
+                                 Margin="0,0,0,14"/>
+
+                        <TextBlock Text="Cantidad total"
+                                   Style="{StaticResource Etiqueta}"/>
+
+                        <TextBox Text="{Binding CantidadTexto,
+                                        UpdateSourceTrigger=PropertyChanged}"
+                                 Margin="0,0,0,14"/>
+
+                        <CheckBox Content="Equipo activo"
+                                  IsChecked="{Binding Activo}"
+                                  Foreground="#334155"
+                                  Margin="0,0,0,20"/>
+
+                        <Button Content="Registrar equipo"
+                                Style="{StaticResource BotonPrincipal}"
+                                Command="{Binding AgregarCommand}"
+                                Background="#16A34A"
+                                Margin="0,0,0,8"/>
+
+                        <Button Content="Guardar cambios"
+                                Style="{StaticResource BotonPrincipal}"
+                                Command="{Binding ActualizarCommand}"
+                                Margin="0,0,0,8"/>
+
+                        <Button Content="Desactivar equipo"
+                                Style="{StaticResource BotonPrincipal}"
+                                Command="{Binding DesactivarCommand}"
+                                Background="#DC2626"
+                                Margin="0,0,0,8"/>
+
+                        <Button Content="Limpiar formulario"
+                                Style="{StaticResource BotonSecundario}"
+                                Command="{Binding LimpiarCommand}"/>
+
+                    </StackPanel>
+
+                </ScrollViewer>
+
+            </Border>
+
+        </Grid>
+
+        <!-- BARRA DE ESTADO -->
+
+        <Border Grid.Row="4"
+                Background="White"
+                CornerRadius="6"
+                Padding="12"
+                Margin="0,16,0,0">
+
+            <StackPanel>
+
+                <ProgressBar Height="4"
+                             IsIndeterminate="{Binding IsBusy}"
+                             Margin="0,0,0,6"/>
+
+                <TextBlock Text="{Binding StatusMessage}"
+                           Foreground="#475569"
+                           FontSize="12"
+                           TextWrapping="Wrap"/>
+
+            </StackPanel>
+
+        </Border>
+
+    </Grid>
+
+</UserControl>
+

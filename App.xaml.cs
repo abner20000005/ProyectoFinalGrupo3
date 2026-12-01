@@ -28,6 +28,12 @@ namespace ProyectoFinalGrupo3
             builder.Services.AddTransient<DevolucionesView>();
             builder.Services.AddSingleton<IDevolucionRepository, DevolucionRepository>();
             builder.Services.AddSingleton<IDevolucionService, DevolucionService>();
+
+            // Modulo de catalogo de equipos
+            builder.Services.AddTransient<EquipoViewModel>();
+            builder.Services.AddTransient<EquipoView>();
+            builder.Services.AddSingleton<IEquipoRepository, EquipoRepository>();
+            builder.Services.AddSingleton<IEquipoService, EquipoService>();
             _host = builder.Build();
         }
         private async void OnStartup(object sender, StartupEventArgs e)
