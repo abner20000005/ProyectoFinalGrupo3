@@ -1,0 +1,71 @@
+﻿<Window x:Class="ProyectoFinalGrupo3.Views.ConsultasView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Consultas"
+        Height="550"
+        Width="950"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Consultas del Sistema"
+                   FontSize="24"
+                   FontWeight="Bold"
+                   Margin="0,0,0,15"/>
+
+        <TabControl Grid.Row="1">
+
+            <TabItem Header="Alquileres">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <Button x:Name="btnConsultarAlquileres"
+                            Content="Consultar Alquileres"
+                            Width="160"
+                            Height="30"
+                            HorizontalAlignment="Left"
+                            Margin="0,0,0,10"
+                            Click="btnConsultarAlquileres_Click"/>
+
+                    <DataGrid x:Name="dgAlquileres"
+                              Grid.Row="1"
+                              AutoGenerateColumns="True"
+                              IsReadOnly="True"
+                              CanUserAddRows="False"/>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="Disponibilidad de Equipos">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <Button x:Name="btnConsultarDisponibilidad"
+                            Content="Consultar Disponibilidad"
+                            Width="190"
+                            Height="30"
+                            HorizontalAlignment="Left"
+                            Margin="0,0,0,10"
+                            Click="btnConsultarDisponibilidad_Click"/>
+
+                    <DataGrid x:Name="dgDisponibilidad"
+                              Grid.Row="1"
+                              AutoGenerateColumns="True"
+                              IsReadOnly="True"
+                              CanUserAddRows="False"/>
+                </Grid>
+            </TabItem>
+
+        </TabControl>
+    </Grid>
+</Window>
+

@@ -34,6 +34,18 @@ namespace ProyectoFinalGrupo3
             builder.Services.AddTransient<EquipoView>();
             builder.Services.AddSingleton<IEquipoRepository, EquipoRepository>();
             builder.Services.AddSingleton<IEquipoService, EquipoService>();
+
+            // Modulo de clientes - Persona 3
+            builder.Services.AddTransient<ClientesView>();
+            builder.Services.AddTransient<ClienteEditorView>();
+            builder.Services.AddSingleton<IClienteRepository, ClienteRepository>();
+            builder.Services.AddSingleton<IClienteService, ClienteService>();
+
+            // Modulo de consultas - Persona 3
+            builder.Services.AddTransient<ConsultasView>();
+            builder.Services.AddSingleton<IConsultasRepository, ConsultasRepository>();
+            builder.Services.AddSingleton<IConsultasService, ConsultasService>();
+
             _host = builder.Build();
         }
         private async void OnStartup(object sender, StartupEventArgs e)
