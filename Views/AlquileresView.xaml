@@ -1,0 +1,187 @@
+<Window x:Class="ProyectoFinalGrupo3.Views.AlquileresView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Registro de alquileres"
+        Height="680"
+        Width="1050"
+        MinHeight="580"
+        MinWidth="850"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid Background="#F4F6F8" Margin="18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Encabezado de la pantalla -->
+        <Border Grid.Row="0"
+                Background="#0B2545"
+                CornerRadius="6"
+                Padding="16"
+                Margin="0,0,0,14">
+            <StackPanel>
+                <TextBlock Text="Registro de alquileres"
+                           Foreground="White"
+                           FontSize="23"
+                           FontWeight="SemiBold"/>
+                <TextBlock Text="Selecciona cliente, fechas y equipos."
+                           Foreground="#D6E2F0"
+                           Margin="0,4,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Formulario y lista de equipos -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="300"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Datos del alquiler y selección de equipo -->
+            <Border Grid.Column="0"
+                    Background="White"
+                    BorderBrush="#DDDDDD"
+                    BorderThickness="1"
+                    CornerRadius="6"
+                    Padding="16"
+                    Margin="0,0,12,0">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <TextBlock Text="Datos del alquiler"
+                                   FontSize="18"
+                                   FontWeight="SemiBold"
+                                   Margin="0,0,0,12"/>
+
+                        <TextBlock Text="Cliente activo"/>
+                        <ComboBox ItemsSource="{Binding Clientes}"
+                                  SelectedItem="{Binding ClienteSeleccionado}"
+                                  DisplayMemberPath="Nombre"
+                                  Margin="0,4,0,12"
+                                  Padding="6"/>
+
+                        <TextBlock Text="Fecha de entrega"/>
+                        <DatePicker SelectedDate="{Binding FechaEntrega}"
+                                    SelectedDateFormat="Short"
+                                    Margin="0,4,0,12"/>
+
+                        <TextBlock Text="Devolución prevista"/>
+                        <DatePicker SelectedDate="{Binding FechaDevolucionPrevista}"
+                                    SelectedDateFormat="Short"
+                                    Margin="0,4,0,12"/>
+
+                        <Separator Margin="0,4,0,12"/>
+
+                        <TextBlock Text="Equipo disponible"/>
+                        <ComboBox ItemsSource="{Binding Equipos}"
+                                  SelectedItem="{Binding EquipoSeleccionado}"
+                                  DisplayMemberPath="Nombre"
+                                  Margin="0,4,0,4"
+                                  Padding="6"/>
+
+                        <TextBlock Text="{Binding EquipoSeleccionado.TarifaDiaria,
+                                                  StringFormat='Tarifa diaria: {0:C2}'}"
+                                   Foreground="#555555"
+                                   Margin="0,0,0,10"/>
+
+                        <TextBlock Text="Cantidad"/>
+                        <TextBox Text="{Binding Cantidad,
+                                                UpdateSourceTrigger=PropertyChanged}"
+                                 Margin="0,4,0,12"
+                                 Padding="7"/>
+
+                        <Button Content="Agregar equipo"
+                                Command="{Binding AgregarEquipoCommand}"
+                                Padding="10"
+                                Margin="0,0,0,8"/>
+
+                        <Button Content="Quitar línea seleccionada"
+                                Command="{Binding QuitarEquipoCommand}"
+                                Padding="10"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+
+            <!-- Detalles que formarán parte del alquiler -->
+            <Border Grid.Column="1"
+                    Background="White"
+                    BorderBrush="#DDDDDD"
+                    BorderThickness="1"
+                    CornerRadius="6"
+                    Padding="12">
+                <DataGrid ItemsSource="{Binding Detalles}"
+                          SelectedItem="{Binding DetalleSeleccionado}"
+                          AutoGenerateColumns="False"
+                          IsReadOnly="True"
+                          CanUserAddRows="False"
+                          HeadersVisibility="Column"
+                          GridLinesVisibility="Horizontal">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Equipo"
+                                            Binding="{Binding NombreEquipo}"
+                                            Width="*"/>
+                        <DataGridTextColumn Header="Cantidad"
+                                            Binding="{Binding Cantidad}"
+                                            Width="85"/>
+                        <DataGridTextColumn Header="Tarifa diaria"
+                                            Binding="{Binding TarifaDiaria,
+                                                              StringFormat={}{0:C2}}"
+                                            Width="120"/>
+                        <DataGridTextColumn Header="Días"
+                                            Binding="{Binding DiasFacturables}"
+                                            Width="65"/>
+                        <DataGridTextColumn Header="Subtotal"
+                                            Binding="{Binding Subtotal,
+                                                              StringFormat={}{0:C2}}"
+                                            Width="120"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Border>
+        </Grid>
+
+        <!-- Mensaje, total y acciones -->
+        <Border Grid.Row="2"
+                Background="White"
+                BorderBrush="#DDDDDD"
+                BorderThickness="1"
+                CornerRadius="6"
+                Padding="12"
+                Margin="0,14,0,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Column="0"
+                           Text="{Binding MensajeEstado}"
+                           VerticalAlignment="Center"
+                           TextWrapping="Wrap"
+                           Margin="0,0,12,0"/>
+
+                <TextBlock Grid.Column="1"
+                           Text="{Binding TotalEstimado,
+                                          StringFormat='Total: {0:C2}'}"
+                           FontSize="17"
+                           FontWeight="Bold"
+                           VerticalAlignment="Center"
+                           Margin="8,0,18,0"/>
+
+                <StackPanel Grid.Column="2"
+                            Orientation="Horizontal">
+                    <Button Content="Limpiar"
+                            Command="{Binding LimpiarFormularioCommand}"
+                            Padding="14,8"
+                            Margin="0,0,8,0"/>
+
+                    <Button Content="Confirmar alquiler"
+                            Command="{Binding ConfirmarAlquilerCommand}"
+                            Padding="14,8"
+                            FontWeight="SemiBold"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

@@ -46,6 +46,10 @@ namespace ProyectoFinalGrupo3
             builder.Services.AddSingleton<IConsultasRepository, ConsultasRepository>();
             builder.Services.AddSingleton<IConsultasService, ConsultasService>();
 
+            // Módulo de alquileres
+            builder.Services.AddSingleton<IAlquilerRepository, SqlAlquilerRepository>();
+            builder.Services.AddSingleton<IAlquilerService, AlquilerService>();
+
             _host = builder.Build();
         }
         private async void OnStartup(object sender, StartupEventArgs e)
