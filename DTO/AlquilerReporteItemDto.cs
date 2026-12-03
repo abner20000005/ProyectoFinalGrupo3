@@ -12,7 +12,7 @@ namespace ProyectoFinalGrupo3.DTO
         public DateTime FechaDevolucionPrevista { get; set; }
         public int DiasFacturables { get; set; }
         public decimal Total {  get; set; }
-        public string Estado = string.Empty;
+        public string Estado { get; set; } = string.Empty;
         public IReadOnlyList<LineaAlquilerReporteDto>? Lineas;
 
     }
