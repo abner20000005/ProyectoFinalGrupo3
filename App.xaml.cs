@@ -41,6 +41,8 @@ namespace ProyectoFinalGrupo3
             builder.Services.AddTransient<EquipoView>();
             builder.Services.AddSingleton<IEquipoRepository, EquipoRepository>();
             builder.Services.AddSingleton<IEquipoService, EquipoService>();
+            builder.Services.AddSingleton<IExcelEquipoService, ExcelEquipoService>();
+            builder.Services.AddSingleton<IArchivoDialogoService, ArchivoDialogoService>();
 
             // Modulo de clientes - Persona 3
             builder.Services.AddTransient<ClientesView>();
