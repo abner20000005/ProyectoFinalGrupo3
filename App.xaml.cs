@@ -46,6 +46,13 @@ namespace ProyectoFinalGrupo3
             builder.Services.AddSingleton<IConsultasRepository, ConsultasRepository>();
             builder.Services.AddSingleton<IConsultasService, ConsultasService>();
 
+            // Módulo de alquileres
+            builder.Services.AddSingleton<IAlquilerRepository, SqlAlquilerRepository>();
+            builder.Services.AddSingleton<IAlquilerService, AlquilerService>();
+
+            // Pantalla de alquileres
+            builder.Services.AddTransient<AlquileresViewModel>();
+            builder.Services.AddTransient<AlquileresView>();
             _host = builder.Build();
         }
         private async void OnStartup(object sender, StartupEventArgs e)
@@ -55,7 +62,7 @@ namespace ProyectoFinalGrupo3
 
             //Si necesitan ejecutar su pantalla View,
             //Cambien el nombre de MainWindow al nombre de su pantalla
-            .GetRequiredService<DevolucionesView>();
+            .GetRequiredService<AlquileresView>();
             main.Show();
         }
         private async void OnExit(object sender, ExitEventArgs e)
