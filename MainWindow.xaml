@@ -5,14 +5,61 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:ProyectoFinalGrupo3"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <DockPanel>
-        <Button Width="40" Height="40" Content="Holas"/>
-        <Button Width="169" Height="40" Content="Prueba MELVIN"/>
-        <Button Width="169" Height="40" Content="Prueba Samadi"/>
-        <Button Width="169" Height="40" Content="Prueba Emilson"/>
-        <Button Width="169" Height="40" Content="Prueba Carlos"/>
-        <Button Width="169" Height="40" Content="Prueba WILMER"/>
+        Title="Alquiler de Equipos - UNICAH" Height="650" Width="1150"
+        WindowStartupLocation="CenterScreen">
 
-    </DockPanel>
+    <Window.Resources>
+        <!-- Mismos colores que la pantalla de Devoluciones -->
+        <SolidColorBrush x:Key="NavyBrush" Color="#0B2545" />
+        <SolidColorBrush x:Key="NavyHoverBrush" Color="#133B6B" />
+
+        <!-- Botón del menú: plano, texto blanco, se aclara al pasar el mouse -->
+        <Style x:Key="BotonMenu" TargetType="Button">
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" Padding="20,12">
+                            <ContentPresenter HorizontalAlignment="Left" />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="{StaticResource NavyHoverBrush}" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="210" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Menú -->
+        <DockPanel Grid.Column="0" Background="{StaticResource NavyBrush}">
+            <StackPanel DockPanel.Dock="Top" Margin="20,24,20,20">
+                <TextBlock Text="UNICAH" FontSize="22" FontWeight="Bold" Foreground="#F5C400" />
+                <TextBlock Text="Alquiler de Equipos" Foreground="#D6E2F0" />
+            </StackPanel>
+
+            <StackPanel x:Name="Menu">
+                <Button Content="Panel inicial" Style="{StaticResource BotonMenu}" Click="Panel_Click" />
+                <Button Content="Equipos" Style="{StaticResource BotonMenu}" Click="Equipos_Click" />
+                <Button Content="Clientes" Style="{StaticResource BotonMenu}" Click="Clientes_Click" />
+                <Button Content="Alquileres" Style="{StaticResource BotonMenu}" Click="Alquileres_Click" />
+                <Button Content="Devoluciones" Style="{StaticResource BotonMenu}" Click="Devoluciones_Click" />
+                <Button Content="Consultas" Style="{StaticResource BotonMenu}" Click="Consultas_Click" />
+            </StackPanel>
+        </DockPanel>
+
+        <!-- Aquí se muestra cada pantalla -->
+        <ContentControl x:Name="Contenido" Grid.Column="1" />
+    </Grid>
 </Window>

@@ -24,6 +24,13 @@ namespace ProyectoFinalGrupo3
             var builder = Host.CreateApplicationBuilder();
             builder.Services.AddDbContextFactory<AlquilerDbContext>(o => o.UseSqlServer(builder.Configuration.GetConnectionString("Alquiler")));
             builder.Services.AddTransient<MainWindow>();
+
+            // Panel inicial - Persona 1
+            builder.Services.AddTransient<PanelViewModel>();
+            builder.Services.AddTransient<PanelView>();
+            builder.Services.AddSingleton<IPanelRepository, PanelRepository>();
+            builder.Services.AddSingleton<IPanelService, PanelService>();
+
             builder.Services.AddTransient<DevolucionesViewModel>();
             builder.Services.AddTransient<DevolucionesView>();
             builder.Services.AddSingleton<IDevolucionRepository, DevolucionRepository>();
@@ -58,11 +65,8 @@ namespace ProyectoFinalGrupo3
         private async void OnStartup(object sender, StartupEventArgs e)
         {
             await _host.StartAsync();
-            var main = _host.Services
-
-            //Si necesitan ejecutar su pantalla View,
-            //Cambien el nombre de MainWindow al nombre de su pantalla
-            .GetRequiredService<MainWindow>();
+            // La app abre el menú principal; cada pantalla se abre desde ahí
+            var main = _host.Services.GetRequiredService<MainWindow>();
             main.Show();
         }
         private async void OnExit(object sender, ExitEventArgs e)

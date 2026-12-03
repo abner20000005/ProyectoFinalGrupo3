@@ -1,169 +1,40 @@
-﻿<Window x:Class="ProyectoFinalGrupo3.Views.DevolucionesView"
-        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d"
-        d:DesignHeight="550" d:DesignWidth="1000">
+﻿<UserControl x:Class="ProyectoFinalGrupo3.Views.DevolucionesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             d:DesignHeight="580" d:DesignWidth="920">
 
-    <Window.Resources>
+    <UserControl.Resources>
         <SolidColorBrush x:Key="NavyBrush" Color="#0B2545" />
         <SolidColorBrush x:Key="NavyHoverBrush" Color="#133B6B" />
         <SolidColorBrush x:Key="NavyPressedBrush" Color="#07182E" />
-    </Window.Resources>
+    </UserControl.Resources>
 
     <Grid>
-        <Grid.ColumnDefinitions>
-            <!-- Espacio reservado para tu barra de navegación izquierda -->
-            <ColumnDefinition Width="210" />
-            <!-- Contenido principal, header y footer -->
-            <ColumnDefinition Width="*" />
-        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
 
-        <!-- Espacio vacío para la barra de navegación lateral izquierda -->
-        <Grid x:Name="NavBarContainer" Grid.Column="0" />
-
-        <!-- Columna derecha -->
-        <Grid Grid.Column="1">
+        <!-- Contenido principal -->
+        <Grid Grid.Row="0" Margin="16,16,16,12">
             <Grid.RowDefinitions>
-                <RowDefinition Height="*" />
                 <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
             </Grid.RowDefinitions>
 
-            <!-- Contenido principal -->
-            <Grid Grid.Row="0" Margin="20,20,20,12">
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition Height="*" />
-                </Grid.RowDefinitions>
-
-                <!-- Header en azul marino con botón -->
-                <Border Grid.Row="0"
-                        Background="{StaticResource NavyBrush}"
-                        BorderBrush="{StaticResource NavyPressedBrush}"
-                        BorderThickness="1"
-                        CornerRadius="6"
-                        Padding="16,12"
-                        Margin="0,0,0,16">
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="Auto" />
-                        </Grid.ColumnDefinitions>
-
-                        <StackPanel Grid.Column="0" VerticalAlignment="Center">
-                            <TextBlock Text="Registro de Devoluciones"
-                                       Foreground="White"
-                                       FontSize="22"
-                                       FontWeight="SemiBold" />
-                            <TextBlock Text="Valide unidades pendientes, devuelva stock disponible y calcule el recargo del 20% por retraso."
-                                       Foreground="#D6E2F0"
-                                       Margin="0,4,0,0" />
-                        </StackPanel>
-
-                        <Button Grid.Column="1"
-                                Content="Confirmar Devolución"
-                                Command="{Binding ConfirmarDevolucionCommand}"
-                                Padding="16,8"
-                                FontWeight="SemiBold"
-                                Foreground="White"
-                                Background="{StaticResource NavyHoverBrush}"
-                                BorderBrush="White"
-                                BorderThickness="1"
-                                VerticalAlignment="Center"
-                                Cursor="Hand" />
-                    </Grid>
-                </Border>
-
-                <!-- Formulario de devolución -->
-                <Border Grid.Row="1"
-                        BorderBrush="#DDDDDD"
-                        BorderThickness="1"
-                        CornerRadius="6"
-                        Padding="16"
-                        Margin="0,0,0,16">
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="*" />
-                        </Grid.ColumnDefinitions>
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                        </Grid.RowDefinitions>
-
-                        <!-- ID Detalle de Alquiler -->
-                        <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,12,12">
-                            <TextBlock Text="ID Detalle de Alquiler *" FontWeight="SemiBold" Margin="0,0,0,4" />
-                            <TextBox Text="{Binding AlquilerDetalleId, UpdateSourceTrigger=PropertyChanged}"
-                                     Padding="8,6" />
-                        </StackPanel>
-
-                        <!-- Cantidad Devuelta -->
-                        <StackPanel Grid.Row="0" Grid.Column="1" Margin="0,0,12,12">
-                            <TextBlock Text="Cantidad a Devolver *" FontWeight="SemiBold" Margin="0,0,0,4" />
-                            <TextBox Text="{Binding CantidadDevuelta, UpdateSourceTrigger=PropertyChanged}"
-                                     Padding="8,6" />
-                        </StackPanel>
-
-                        <!-- Fecha Real de Devolución -->
-                        <StackPanel Grid.Row="0" Grid.Column="2" Margin="0,0,0,12">
-                            <TextBlock Text="Fecha Real de Devolución *" FontWeight="SemiBold" Margin="0,0,0,4" />
-                            <DatePicker SelectedDate="{Binding FechaDevolucion}"
-                                        Padding="6,4" />
-                        </StackPanel>
-
-                        <!-- Botón Confirmar -->
-                        <StackPanel Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3" Orientation="Horizontal">
-                            <Button Content="Confirmar Devolución"
-                                    Command="{Binding ConfirmarDevolucionCommand}"
-                                    Padding="16,8"
-                                    FontWeight="SemiBold"
-                                    Cursor="Hand" />
-                        </StackPanel>
-                    </Grid>
-                </Border>
-
-                <!-- Desglose del cargo por retraso (20%) -->
-                <Border Grid.Row="2"
-                        BorderBrush="#DDDDDD"
-                        BorderThickness="1"
-                        CornerRadius="6"
-                        Padding="16"
-                        Margin="0,0,0,16">
-                    <StackPanel>
-                        <TextBlock Text="Desglose de Retraso (20% diario por unidad pendiente)"
-                                   FontWeight="SemiBold"
-                                   Margin="0,0,0,6" />
-                        <TextBlock Text="{Binding DesgloseRetraso}"
-                                   TextWrapping="Wrap"
-                                   Foreground="#333333" />
-                        <TextBlock Text="{Binding TotalCargoRetraso, StringFormat='Total cargo por retraso: {0:C2}'}"
-                                   FontWeight="Bold"
-                                   Margin="0,8,0,0" />
-                    </StackPanel>
-                </Border>
-
-                <!-- Mensaje de resultado / validación -->
-                <Border Grid.Row="3"
-                        VerticalAlignment="Top"
-                        BorderBrush="#E0E0E0"
-                        BorderThickness="1"
-                        CornerRadius="6"
-                        Padding="12">
-                    <TextBlock Text="{Binding MensajeEstado}"
-                               TextWrapping="Wrap"
-                               FontWeight="Medium" />
-                </Border>
-            </Grid>
-
-            <!-- Footer en azul marino con botón -->
-            <Border Grid.Row="1"
+            <!-- Encabezado superior (Header) en azul marino con botón -->
+            <Border Grid.Row="0"
                     Background="{StaticResource NavyBrush}"
-                    Padding="20,10">
+                    BorderBrush="{StaticResource NavyPressedBrush}"
+                    BorderThickness="2"
+                    CornerRadius="12"
+                    Padding="16,10"
+                    Margin="0,0,0,12">
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*" />
@@ -171,22 +42,151 @@
                     </Grid.ColumnDefinitions>
 
                     <TextBlock Grid.Column="0"
-                               Text="Control de Devoluciones"
+                               Text="Devoluciones y Control de Retrasos"
                                Foreground="White"
+                               FontSize="20"
+                               FontWeight="Bold"
                                VerticalAlignment="Center" />
 
                     <Button Grid.Column="1"
-                            Content="Limpiar"
-                            Command="{Binding LimpiarCamposCommand}"
-                            Padding="14,6"
+                            Content="Confirmar Devolución"
+                            Command="{Binding ConfirmarDevolucionCommand}"
+                            Padding="14,8"
                             FontWeight="SemiBold"
                             Foreground="White"
                             Background="{StaticResource NavyHoverBrush}"
                             BorderBrush="White"
-                            BorderThickness="1"
+                            BorderThickness="1.5"
                             Cursor="Hand" />
                 </Grid>
             </Border>
+
+            <!-- Franja superior de parámetros / filtros -->
+            <Border Grid.Row="1"
+                    BorderBrush="#222222"
+                    BorderThickness="2"
+                    Padding="14,10"
+                    Margin="0,0,0,12">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" Margin="0,0,12,0">
+                        <TextBlock Text="ID Detalle de Alquiler" FontWeight="SemiBold" Margin="0,0,0,4" />
+                        <TextBox Text="{Binding AlquilerDetalleId, UpdateSourceTrigger=PropertyChanged}"
+                                 Padding="8,5"
+                                 BorderBrush="#222222"
+                                 BorderThickness="1.5" />
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1" Margin="0,0,12,0">
+                        <TextBlock Text="Cantidad a Devolver" FontWeight="SemiBold" Margin="0,0,0,4" />
+                        <TextBox Text="{Binding CantidadDevuelta, UpdateSourceTrigger=PropertyChanged}"
+                                 Padding="8,5"
+                                 BorderBrush="#222222"
+                                 BorderThickness="1.5" />
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="Fecha Real de Devolución" FontWeight="SemiBold" Margin="0,0,0,4" />
+                        <DatePicker SelectedDate="{Binding FechaDevolucion}"
+                                    Padding="6,4"
+                                    BorderBrush="#222222"
+                                    BorderThickness="1.5" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Bloque de información del cálculo / retraso del 20% -->
+            <Border Grid.Row="2"
+                    BorderBrush="#222222"
+                    BorderThickness="2"
+                    Padding="14,10"
+                    Margin="0,0,0,12">
+                <StackPanel>
+                    <TextBlock Text="Información y Desglose del Cargo por Retraso (20%)"
+                               FontWeight="SemiBold"
+                               Margin="0,0,0,4" />
+                    <TextBlock Text="{Binding DesgloseRetraso}"
+                               TextWrapping="Wrap" />
+                    <TextBlock Text="{Binding TotalCargoRetraso, StringFormat='Total cargo por retraso: {0:C2}'}"
+                               FontWeight="Bold"
+                               Margin="0,4,0,0" />
+                </StackPanel>
+            </Border>
+
+            <!-- Área inferior: resumen/estado y panel lateral de detalle -->
+            <Border Grid.Row="3"
+                    BorderBrush="#222222"
+                    BorderThickness="2"
+                    Padding="14">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2*" />
+                        <ColumnDefinition Width="12" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Column="0"
+                            BorderBrush="#222222"
+                            BorderThickness="1.5"
+                            Padding="12">
+                        <StackPanel>
+                            <TextBlock Text="Estado de la Operación"
+                                       FontWeight="SemiBold"
+                                       Margin="0,0,0,6" />
+                            <TextBlock Text="{Binding MensajeEstado}"
+                                       TextWrapping="Wrap" />
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Column="2"
+                            BorderBrush="#222222"
+                            BorderThickness="1.5"
+                            CornerRadius="10"
+                            Padding="12">
+                        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                            <TextBlock Text="Detalle / Selección"
+                                       FontWeight="SemiBold"
+                                       HorizontalAlignment="Center"
+                                       Margin="0,0,0,4" />
+                            <TextBlock Text="{Binding TotalCargoRetraso, StringFormat='Cargo: {0:C2}'}"
+                                       HorizontalAlignment="Center" />
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </Border>
         </Grid>
+
+        <!-- Footer en azul marino con botón -->
+        <Border Grid.Row="1"
+                Background="{StaticResource NavyBrush}"
+                Padding="16,10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Column="0"
+                           Text="Control de Retrasos"
+                           Foreground="White"
+                           VerticalAlignment="Center" />
+
+                <Button Grid.Column="1"
+                        Content="Limpiar"
+                        Command="{Binding LimpiarCamposCommand}"
+                        Padding="12,6"
+                        FontWeight="SemiBold"
+                        Foreground="White"
+                        Background="{StaticResource NavyHoverBrush}"
+                        BorderBrush="White"
+                        BorderThickness="1.5"
+                        Cursor="Hand" />
+            </Grid>
+        </Border>
     </Grid>
-</Window>
+</UserControl>
