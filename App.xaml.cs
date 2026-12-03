@@ -22,7 +22,7 @@ namespace ProyectoFinalGrupo3
         public App()
         {
             var builder = Host.CreateApplicationBuilder();
-            builder.Services.AddDbContextFactory<AlquilerDbContext>(o => o.UseSqlServer(builder.Configuration.GetConnectionString("Inventario")));
+            builder.Services.AddDbContextFactory<AlquilerDbContext>(o => o.UseSqlServer(builder.Configuration.GetConnectionString("Alquiler")));
             builder.Services.AddTransient<MainWindow>();
             builder.Services.AddTransient<DevolucionesViewModel>();
             builder.Services.AddTransient<DevolucionesView>();

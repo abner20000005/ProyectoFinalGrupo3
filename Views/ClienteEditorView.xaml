@@ -2,10 +2,23 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Registrar Cliente"
-        Height="430"
-        Width="450"
+        Height="500"
+        Width="480"
         WindowStartupLocation="CenterOwner"
-        ResizeMode="NoResize">
+        ResizeMode="NoResize"
+        Background="White">
+
+    <Window.Resources>
+        <Style TargetType="Button">
+            <Setter Property="Background" Value="#102D4F"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="12,7"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="BorderBrush" Value="#102D4F"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+    </Window.Resources>
 
     <Grid Margin="20">
         <Grid.RowDefinitions>
@@ -14,43 +27,88 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <TextBlock Text="Datos del Cliente"
-                   FontSize="22"
-                   FontWeight="Bold"
-                   Margin="0,0,0,15"/>
+        <!-- Encabezado -->
+        <Border Background="#102D4F"
+                CornerRadius="7"
+                Padding="15"
+                Margin="0,0,0,18">
 
-        <StackPanel Grid.Row="1">
-            <TextBlock Text="Nombre:"/>
-            <TextBox x:Name="txtNombre" Margin="0,5,0,10"/>
+            <StackPanel>
+                <TextBlock Text="Datos del Cliente"
+                           FontSize="23"
+                           FontWeight="Bold"
+                           Foreground="White"/>
 
-            <TextBlock Text="Identidad:"/>
-            <TextBox x:Name="txtIdentidad" Margin="0,5,0,10"/>
+                <TextBlock Text="Complete la información del cliente."
+                           Foreground="White"
+                           FontSize="12"
+                           Margin="0,5,0,0"/>
+            </StackPanel>
+        </Border>
 
-            <TextBlock Text="Teléfono:"/>
-            <TextBox x:Name="txtTelefono" Margin="0,5,0,10"/>
+        <!-- Formulario -->
+        <Border Grid.Row="1"
+                BorderBrush="#DDDDDD"
+                BorderThickness="1"
+                CornerRadius="6"
+                Padding="15">
 
-            <TextBlock Text="Correo:"/>
-            <TextBox x:Name="txtCorreo" Margin="0,5,0,10"/>
+            <StackPanel>
+                <TextBlock Text="Nombre:"
+                           FontWeight="SemiBold"/>
+                <TextBox x:Name="txtNombre"
+                         Height="30"
+                         Margin="0,5,0,12"
+                         Padding="5"/>
 
-            <CheckBox x:Name="chkActivo"
-                      Content="Cliente activo"
-                      IsChecked="True"
-                      Margin="0,10,0,0"/>
-        </StackPanel>
+                <TextBlock Text="Identidad:"
+                           FontWeight="SemiBold"/>
+                <TextBox x:Name="txtIdentidad"
+                         Height="30"
+                         Margin="0,5,0,12"
+                         Padding="5"/>
 
-        <StackPanel Grid.Row="2"
-                    Orientation="Horizontal"
-                    HorizontalAlignment="Right">
+                <TextBlock Text="Teléfono:"
+                           FontWeight="SemiBold"/>
+                <TextBox x:Name="txtTelefono"
+                         Height="30"
+                         Margin="0,5,0,12"
+                         Padding="5"/>
 
-            <Button Content="Guardar"
-                    Width="100"
-                    Margin="5"
-                    Click="btnGuardar_Click"/>
+                <TextBlock Text="Correo:"
+                           FontWeight="SemiBold"/>
+                <TextBox x:Name="txtCorreo"
+                         Height="30"
+                         Margin="0,5,0,12"
+                         Padding="5"/>
 
-            <Button Content="Cancelar"
-                    Width="100"
-                    Margin="5"
-                    IsCancel="True"/>
-        </StackPanel>
+                <CheckBox x:Name="chkActivo"
+                          Content="Cliente activo"
+                          IsChecked="True"
+                          Margin="0,8,0,0"
+                          FontWeight="SemiBold"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Botones -->
+        <Border Grid.Row="2"
+                Background="#102D4F"
+                CornerRadius="5"
+                Padding="8"
+                Margin="0,15,0,0">
+
+            <StackPanel Orientation="Horizontal"
+                        HorizontalAlignment="Right">
+
+                <Button Content="Guardar"
+                        Width="110"
+                        Click="btnGuardar_Click"/>
+
+                <Button Content="Cancelar"
+                        Width="110"
+                        IsCancel="True"/>
+            </StackPanel>
+        </Border>
+
     </Grid>
 </Window>
