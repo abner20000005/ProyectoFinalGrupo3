@@ -22,7 +22,7 @@ namespace ProyectoFinalGrupo3
         public App()
         {
             var builder = Host.CreateApplicationBuilder();
-            builder.Services.AddDbContextFactory<AlquilerDbContext>(o => o.UseSqlServer(builder.Configuration.GetConnectionString("Inventario")));
+            builder.Services.AddDbContextFactory<AlquilerDbContext>(o => o.UseSqlServer(builder.Configuration.GetConnectionString("Alquiler")));
             builder.Services.AddTransient<MainWindow>();
             builder.Services.AddTransient<DevolucionesViewModel>();
             builder.Services.AddTransient<DevolucionesView>();
@@ -62,7 +62,7 @@ namespace ProyectoFinalGrupo3
 
             //Si necesitan ejecutar su pantalla View,
             //Cambien el nombre de MainWindow al nombre de su pantalla
-            .GetRequiredService<AlquileresView>();
+            .GetRequiredService<MainWindow>();
             main.Show();
         }
         private async void OnExit(object sender, ExitEventArgs e)
