@@ -44,13 +44,13 @@ namespace ProyectoFinalGrupo3
             builder.Services.AddSingleton<IExcelEquipoService, ExcelEquipoService>();
             builder.Services.AddSingleton<IArchivoDialogoService, ArchivoDialogoService>();
 
-            // Modulo de clientes - Persona 3
-            builder.Services.AddTransient<ClientesView>();
-            builder.Services.AddTransient<ClienteEditorView>();
-            builder.Services.AddSingleton<IClienteRepository, ClienteRepository>();
-            builder.Services.AddSingleton<IClienteService, ClienteService>();
+            // Modulo de consultas - Persona 3
+            builder.Services.AddTransient<ConsultasView>();
+            builder.Services.AddSingleton<IConsultasRepository, ConsultasRepository>();
+            builder.Services.AddSingleton<IConsultasService, ConsultasService>();
 
             // Modulo de consultas - Persona 3
+            builder.Services.AddTransient<ConsultasViewModel>();
             builder.Services.AddTransient<ConsultasView>();
             builder.Services.AddSingleton<IConsultasRepository, ConsultasRepository>();
             builder.Services.AddSingleton<IConsultasService, ConsultasService>();
@@ -62,6 +62,14 @@ namespace ProyectoFinalGrupo3
             // Pantalla de alquileres
             builder.Services.AddTransient<AlquileresViewModel>();
             builder.Services.AddTransient<AlquileresView>();
+
+            // Modulo de clientes
+            builder.Services.AddTransient<ClientesViewModel>();
+            builder.Services.AddTransient<ClientesView>();
+            builder.Services.AddTransient<ClienteEditorView>();
+
+            builder.Services.AddSingleton<IClienteRepository, ClienteRepository>();
+            builder.Services.AddSingleton<IClienteService, ClienteService>();
             _host = builder.Build();
         }
         private async void OnStartup(object sender, StartupEventArgs e)
