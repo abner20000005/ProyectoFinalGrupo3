@@ -8,29 +8,118 @@
         Background="White">
 
     <Window.Resources>
+
+        <!-- Estilo de los botones -->
         <Style TargetType="Button">
             <Setter Property="Background" Value="#102D4F"/>
             <Setter Property="Foreground" Value="White"/>
-            <Setter Property="FontWeight" Value="SemiBold"/>
-            <Setter Property="Padding" Value="12,7"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Padding" Value="16,9"/>
             <Setter Property="Margin" Value="5"/>
             <Setter Property="BorderBrush" Value="#102D4F"/>
+            <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="ButtonBorder"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="6"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"/>
+                        </Border>
+
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ButtonBorder"
+                                        Property="Background"
+                                        Value="#1C4775"/>
+                                <Setter TargetName="ButtonBorder"
+                                        Property="BorderBrush"
+                                        Value="#1C4775"/>
+                            </Trigger>
+
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="ButtonBorder"
+                                        Property="Background"
+                                        Value="#0A2038"/>
+                            </Trigger>
+
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="ButtonBorder"
+                                        Property="Opacity"
+                                        Value="0.5"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
         </Style>
 
+        <!-- Estilo de las pestañas -->
+        <Style TargetType="TabItem">
+            <Setter Property="Foreground" Value="#102D4F"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Padding" Value="18,10"/>
+            <Setter Property="Margin" Value="3,0,3,0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TabItem">
+                        <Border x:Name="TabBorder"
+                                Background="#E8EDF3"
+                                BorderBrush="#D5DDE7"
+                                BorderThickness="1"
+                                CornerRadius="6,6,0,0"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter
+                                ContentSource="Header"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"/>
+                        </Border>
+
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="TabBorder"
+                                        Property="Background"
+                                        Value="#102D4F"/>
+                                <Setter TargetName="TabBorder"
+                                        Property="BorderBrush"
+                                        Value="#102D4F"/>
+                                <Setter Property="Foreground"
+                                        Value="White"/>
+                            </Trigger>
+
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="TabBorder"
+                                        Property="Opacity"
+                                        Value="0.85"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Encabezados de las tablas -->
         <Style TargetType="DataGridColumnHeader">
             <Setter Property="Background" Value="#102D4F"/>
             <Setter Property="Foreground" Value="White"/>
             <Setter Property="FontWeight" Value="Bold"/>
-            <Setter Property="Padding" Value="8"/>
+            <Setter Property="Padding" Value="10"/>
         </Style>
+
     </Window.Resources>
 
     <Grid Margin="20">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
-            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
         <!-- Encabezado -->
@@ -57,7 +146,8 @@
         <TabControl Grid.Row="1"
                     Background="White"
                     BorderBrush="#DDDDDD"
-                    BorderThickness="1">
+                    BorderThickness="1"
+                    Padding="5">
 
             <TabItem Header="Alquileres">
                 <Grid Margin="12">
@@ -68,8 +158,8 @@
 
                     <Button x:Name="btnConsultarAlquileres"
                             Content="Consultar Alquileres"
-                            Width="170"
-                            Height="35"
+                            Width="190"
+                            Height="42"
                             HorizontalAlignment="Left"
                             Margin="0,0,0,12"
                             Click="btnConsultarAlquileres_Click"/>
@@ -95,8 +185,8 @@
 
                     <Button x:Name="btnConsultarDisponibilidad"
                             Content="Consultar Disponibilidad"
-                            Width="200"
-                            Height="35"
+                            Width="220"
+                            Height="42"
                             HorizontalAlignment="Left"
                             Margin="0,0,0,12"
                             Click="btnConsultarDisponibilidad_Click"/>
@@ -114,19 +204,6 @@
             </TabItem>
 
         </TabControl>
-
-        <!-- Pie de pantalla -->
-        <Border Grid.Row="2"
-                Background="#102D4F"
-                CornerRadius="5"
-                Padding="10"
-                Margin="0,15,0,0">
-
-            <TextBlock Text="Módulo de Consultas"
-                       Foreground="White"
-                       FontWeight="SemiBold"
-                       HorizontalAlignment="Center"/>
-        </Border>
 
     </Grid>
 </Window>
