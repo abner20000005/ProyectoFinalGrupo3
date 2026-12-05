@@ -7,13 +7,13 @@
              d:DesignHeight="750"
              d:DesignWidth="1200"
              FontFamily="Segoe UI"
-             Background="#F1F5F9">
+             Background="#F1F4F8">
 
     <UserControl.Resources>
 
         <!-- Estilo de botones -->
         <Style x:Key="BotonPrincipal" TargetType="Button">
-            <Setter Property="Background" Value="#2563EB"/>
+            <Setter Property="Background" Value="#102D4F"/>
             <Setter Property="Foreground" Value="White"/>
             <Setter Property="BorderThickness" Value="0"/>
             <Setter Property="Padding" Value="16,10"/>
@@ -52,8 +52,8 @@
         <Style x:Key="BotonSecundario"
                TargetType="Button"
                BasedOn="{StaticResource BotonPrincipal}">
-            <Setter Property="Background" Value="#E2E8F0"/>
-            <Setter Property="Foreground" Value="#334155"/>
+            <Setter Property="Background" Value="#102D4F"/>
+            <Setter Property="Foreground" Value="White"/>
         </Style>
 
         <!-- Campos de texto -->
@@ -96,20 +96,28 @@
 
         <!-- ENCABEZADO -->
 
-        <StackPanel Grid.Row="0" Margin="0,0,0,18">
+        <Border Grid.Row="0"
+                Background="#102D4F"
+                CornerRadius="8"
+                Padding="18"
+                Margin="0,0,0,18">
 
-            <TextBlock Text="Catálogo de equipos"
-                       FontSize="28"
-                       FontWeight="Bold"
-                       Foreground="#0F172A"/>
+            <StackPanel>
 
-            <TextBlock
-                Text="Administra los equipos audiovisuales, tarifas y disponibilidad."
-                FontSize="14"
-                Foreground="#64748B"
-                Margin="0,5,0,0"/>
+                <TextBlock Text="Catálogo de equipos"
+                   FontSize="28"
+                   FontWeight="Bold"
+                   Foreground="White"/>
 
-        </StackPanel>
+                <TextBlock
+                    Text="Administra los equipos audiovisuales, tarifas y disponibilidad."
+                    FontSize="14"
+                    Foreground="#D6E2F0"
+                    Margin="0,5,0,0"/>
+
+            </StackPanel>
+
+        </Border>
 
         <!-- BOTONES SUPERIORES -->
 
@@ -129,11 +137,6 @@
                     Style="{StaticResource BotonSecundario}"
                     Margin="0,0,10,0"
                     Command="{Binding DescargarPlantillaCommand}"/>
-
-            <Button Content="+ Nuevo equipo"
-                    Style="{StaticResource BotonPrincipal}"
-                    Command="{Binding LimpiarCommand}"
-                    Margin="0,0,10,0"/>
 
             <Button Content="Actualizar lista"
                     Style="{StaticResource BotonSecundario}"
@@ -236,7 +239,7 @@
                                Text="Equipos registrados"
                                FontSize="17"
                                FontWeight="SemiBold"
-                               Foreground="#0F172A"
+                               Foreground="#102D4F"
                                Margin="0,0,0,14"/>
 
                     <DataGrid Grid.Row="1"
@@ -250,26 +253,53 @@
                               SelectionUnit="FullRow"
                               HeadersVisibility="Column"
                               GridLinesVisibility="Horizontal"
-                              HorizontalGridLinesBrush="#E2E8F0"
+                              HorizontalGridLinesBrush="#D5DDE7"
                               Background="White"
+                              Foreground="#0B2545"
                               BorderThickness="0"
                               RowHeight="42"
                               ColumnHeaderHeight="40"
-                              AlternatingRowBackground="#F8FAFC"
+                              AlternatingRowBackground="#F1F4F8"
                               FontSize="12">
 
                         <DataGrid.ColumnHeaderStyle>
                             <Style TargetType="DataGridColumnHeader">
                                 <Setter Property="Background"
-                                        Value="#E2E8F0"/>
+                                        Value="#102D4F"/>
                                 <Setter Property="Foreground"
-                                        Value="#334155"/>
+                                        Value="White"/>
                                 <Setter Property="FontWeight"
                                         Value="SemiBold"/>
                                 <Setter Property="Padding"
                                         Value="8"/>
                             </Style>
                         </DataGrid.ColumnHeaderStyle>
+
+                        <!-- Color de selección de las filas -->
+                        <DataGrid.RowStyle>
+                            <Style TargetType="DataGridRow">
+                                <Style.Triggers>
+                                    <Trigger Property="IsSelected" Value="True">
+                                        <Setter Property="Background" Value="#FFF3BF"/>
+                                        <Setter Property="Foreground" Value="#0B2545"/>
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </DataGrid.RowStyle>
+
+                        <!-- Color de selección de las celdas -->
+                        <DataGrid.CellStyle>
+                            <Style TargetType="DataGridCell">
+                                <Style.Triggers>
+                                    <Trigger Property="IsSelected" Value="True">
+                                        <Setter Property="Background" Value="#FFF3BF"/>
+                                        <Setter Property="Foreground" Value="#0B2545"/>
+                                        <Setter Property="BorderBrush" Value="#FFF3BF"/>
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </DataGrid.CellStyle>
+
 
                         <DataGrid.Columns>
 
@@ -458,7 +488,7 @@
                         <Button Content="Registrar equipo"
                                 Style="{StaticResource BotonPrincipal}"
                                 Command="{Binding AgregarCommand}"
-                                Background="#16A34A"
+                                Background="#102D4F"
                                 Margin="0,0,0,8"/>
 
                         <Button Content="Guardar cambios"
