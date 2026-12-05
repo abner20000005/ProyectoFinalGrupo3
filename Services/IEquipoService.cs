@@ -13,6 +13,7 @@ namespace ProyectoFinalGrupo3.Services
         Task ActualizarAsync(ActualizarEquipoDto dto);
         Task DesactivarAsync(int id);
         Task<IReadOnlyList<CategoriaDto>> ListarCategoriasAsync();
+        Task<List<ImportacionesEquipoDto>> ImportarAsync(List<ImportacionesEquipoDto> filas);
     }
 }
 

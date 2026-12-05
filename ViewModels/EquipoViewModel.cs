@@ -20,6 +20,8 @@ namespace ProyectoFinalGrupo3.ViewModels
         // Variables
 
         private readonly IEquipoService _equipoService;
+        private readonly IExcelEquipoService _excelService;
+        private readonly IArchivoDialogoService _archivoDialogoService;
 
         public ObservableCollection<EquipoDto> Equipos { get; } = new();
 
@@ -77,11 +79,17 @@ namespace ProyectoFinalGrupo3.ViewModels
         [NotifyCanExecuteChangedFor(nameof(DesactivarCommand))]
         private EquipoDto? _selectedEquipo;
 
+
         // Constructor
 
-        public EquipoViewModel(IEquipoService equipoService)
+        public EquipoViewModel(
+            IEquipoService equipoService,
+            IExcelEquipoService excelService,
+            IArchivoDialogoService archivoDialogoService)
         {
             _equipoService = equipoService;
+            _excelService = excelService;
+            _archivoDialogoService = archivoDialogoService;
         }
 
         // Métodos
@@ -381,6 +389,190 @@ namespace ProyectoFinalGrupo3.ViewModels
             }
 
             return true;
+        }
+
+        [RelayCommand]
+        private async Task DescargarPlantillaAsync()
+        {
+            if (IsBusy)
+                return;
+
+            var ruta = _archivoDialogoService.GuardarExcel(
+                "PlantillaEquipos.xlsx");
+
+            if (string.IsNullOrWhiteSpace(ruta))
+                return;
+
+            try
+            {
+                IsBusy = true;
+
+                await _excelService.CrearPlantillaAsync(ruta);
+
+                StatusMessage = "Plantilla descargada correctamente.";
+
+                MessageBox.Show(
+                    "La plantilla se ha generado correctamente.",
+                    "Descargar plantilla",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+            }
+            catch (Exception ex)
+            {
+                StatusMessage = "Error al generar la plantilla.";
+
+                MessageBox.Show(
+                    ex.Message,
+                    "Error",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
+            }
+            finally
+            {
+                IsBusy = false;
+            }
+        }
+
+        [RelayCommand]
+        private async Task ExportarExcelAsync()
+        {
+            if (IsBusy)
+                return;
+
+            var ruta = _archivoDialogoService.GuardarExcel(
+                "CatalogoEquipos.xlsx");
+
+            if (string.IsNullOrWhiteSpace(ruta))
+                return;
+
+            try
+            {
+                IsBusy = true;
+
+                var equipos = await _equipoService.ListarAsync();
+
+                await _excelService.ExportarAsync(equipos, ruta);
+
+                StatusMessage = "Equipos exportados correctamente.";
+
+                MessageBox.Show(
+                    "El catálogo se ha exportado correctamente.",
+                    "Exportar Excel",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+            }
+            catch (Exception ex)
+            {
+                StatusMessage = "Error al exportar los equipos.";
+
+                MessageBox.Show(
+                    ex.Message,
+                    "Error",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
+            }
+            finally
+            {
+                IsBusy = false;
+            }
+        }
+
+        [RelayCommand]
+        private async Task ImportarExcelAsync()
+        {
+            if (IsBusy)
+                return;
+
+            var ruta = _archivoDialogoService.AbrirExcel();
+
+            if (string.IsNullOrWhiteSpace(ruta))
+                return;
+
+            try
+            {
+                IsBusy = true;
+                StatusMessage = "Importando equipos...";
+
+                var filas = await _excelService.LeerAsync(ruta);
+
+                if (filas.Count == 0)
+                {
+                    StatusMessage = "El archivo no contiene equipos.";
+
+                    MessageBox.Show(
+                        "El archivo no contiene datos para importar.",
+                        "Importar Excel",
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Warning);
+
+                    return;
+                }
+
+                var resultado = await _equipoService.ImportarAsync(filas);
+
+                var registrados = resultado.Count(f => f.EsValida);
+
+                var rechazados = resultado
+                    .Where(f => !f.EsValida)
+                    .ToList();
+
+                await CargarEquiposAsync();
+
+                var mensaje =
+                    $"Filas procesadas: {resultado.Count}\n" +
+                    $"Equipos registrados: {registrados}\n" +
+                    $"Equipos rechazados: {rechazados.Count}";
+
+                if (rechazados.Count > 0)
+                {
+                    mensaje += "\n\nDetalle de errores:\n";
+
+                    foreach (var fila in rechazados)
+                    {
+                        mensaje +=
+                            $"\nFila {fila.Fila}: {fila.Error}";
+                    }
+                }
+
+                StatusMessage =
+                    $"Importación finalizada. " +
+                    $"Registrados: {registrados}. " +
+                    $"Rechazados: {rechazados.Count}.";
+
+                MessageBox.Show(
+                    mensaje,
+                    "Resultado de importación",
+                    MessageBoxButton.OK,
+                    rechazados.Count > 0
+                        ? MessageBoxImage.Warning
+                        : MessageBoxImage.Information);
+            }
+            catch (Exception ex)
+            {
+                StatusMessage = "Error durante la importación.";
+
+                MessageBox.Show(
+                    "No se pudo completar la importación.\n" +
+                    "Es posible que algunos equipos ya se hayan registrado.\n\n" +
+                    ex.Message,
+                    "Error",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
+
+                try
+                {
+                    await CargarEquiposAsync();
+                }
+                catch
+                {
+                    StatusMessage =
+                        "Error de importación. No se pudo actualizar el catálogo.";
+                }
+            }
+            finally
+            {
+                IsBusy = false;
+            }
         }
     }
 }

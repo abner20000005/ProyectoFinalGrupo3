@@ -175,6 +175,50 @@ namespace ProyectoFinalGrupo3.Services
 
             return listaCategoriasDto.ToList();
         }
+
+        public async Task<List<ImportacionesEquipoDto>> ImportarAsync(List<ImportacionesEquipoDto> filas)
+        {
+            var categorias = await _repository.ObtenerCategoriasAsync();
+
+            foreach (var fila in filas)
+            {
+                if (!fila.EsValida)
+                    continue;
+
+                var categoria = categorias.FirstOrDefault(c =>
+                    string.Equals(
+                        c.Nombre.Trim(),
+                        fila.Categoria.Trim(),
+                        StringComparison.OrdinalIgnoreCase));
+
+                if (categoria is null)
+                {
+                    fila.Error = "La categoría no existe.";
+                    continue;
+                }
+
+                try
+                {
+                    var dto = new CrearEquipoDto()
+                    {
+                        Codigo = fila.Codigo,
+                        Nombre = fila.Nombre,
+                        CategoriaId = categoria.Id,
+                        TarifaDiaria = fila.TarifaDiaria,
+                        CantidadTotal = fila.CantidadTotal,
+                        Activo = true
+                    };
+
+                    await CrearAsync(dto);
+                }
+                catch (ArgumentException ex)
+                {
+                    fila.Error = ex.Message;
+                }
+            }
+
+            return filas;
+        }
     }
 }
 

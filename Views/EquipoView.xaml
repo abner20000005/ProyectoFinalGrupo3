@@ -118,17 +118,17 @@
             <Button Content="Importar Excel"
                     Style="{StaticResource BotonSecundario}"
                     Margin="0,0,10,0"
-                    IsEnabled="False"/>
+                    Command="{Binding ImportarExcelCommand}"/>
 
             <Button Content="Exportar Excel"
                     Style="{StaticResource BotonSecundario}"
                     Margin="0,0,10,0"
-                    IsEnabled="False"/>
+                    Command="{Binding ExportarExcelCommand}"/>
 
             <Button Content="Descargar plantilla"
                     Style="{StaticResource BotonSecundario}"
                     Margin="0,0,10,0"
-                    IsEnabled="False"/>
+                    Command="{Binding DescargarPlantillaCommand}"/>
 
             <Button Content="+ Nuevo equipo"
                     Style="{StaticResource BotonPrincipal}"
