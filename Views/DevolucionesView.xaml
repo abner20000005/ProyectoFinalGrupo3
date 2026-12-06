@@ -27,7 +27,7 @@
                 <RowDefinition Height="*" />
             </Grid.RowDefinitions>
 
-            <!-- Encabezado superior (Header) en azul marino con botón -->
+            <!-- Encabezado superior (Header) en azul marino con botones -->
             <Border Grid.Row="0"
                     Background="{StaticResource NavyBrush}"
                     BorderBrush="{StaticResource NavyPressedBrush}"
@@ -39,6 +39,7 @@
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*" />
                         <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
 
                     <TextBlock Grid.Column="0"
@@ -49,6 +50,18 @@
                                VerticalAlignment="Center" />
 
                     <Button Grid.Column="1"
+                            Content="Actualizar"
+                            Command="{Binding CargarAlquileresCommand}"
+                            Padding="12,8"
+                            Margin="0,0,8,0"
+                            FontWeight="SemiBold"
+                            Foreground="White"
+                            Background="{StaticResource NavyHoverBrush}"
+                            BorderBrush="White"
+                            BorderThickness="1.5"
+                            Cursor="Hand" />
+
+                    <Button Grid.Column="2"
                             Content="Confirmar Devolución"
                             Command="{Binding ConfirmarDevolucionCommand}"
                             Padding="14,8"
@@ -115,10 +128,14 @@
                     <TextBlock Text="{Binding TotalCargoRetraso, StringFormat='Total cargo por retraso: {0:C2}'}"
                                FontWeight="Bold"
                                Margin="0,4,0,0" />
+                    <TextBlock Text="{Binding MensajeEstado}"
+                               TextWrapping="Wrap"
+                               Foreground="{StaticResource NavyBrush}"
+                               Margin="0,6,0,0" />
                 </StackPanel>
             </Border>
 
-            <!-- Área inferior: resumen/estado y panel lateral de detalle -->
+            <!-- Área inferior: alquileres pendientes y panel lateral de detalle -->
             <Border Grid.Row="3"
                     BorderBrush="#222222"
                     BorderThickness="2"
@@ -130,31 +147,56 @@
                         <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
 
-                    <Border Grid.Column="0"
-                            BorderBrush="#222222"
-                            BorderThickness="1.5"
-                            Padding="12">
-                        <StackPanel>
-                            <TextBlock Text="Estado de la Operación"
-                                       FontWeight="SemiBold"
-                                       Margin="0,0,0,6" />
-                            <TextBlock Text="{Binding MensajeEstado}"
-                                       TextWrapping="Wrap" />
-                        </StackPanel>
-                    </Border>
+                    <DataGrid Grid.Column="0"
+                              ItemsSource="{Binding Alquileres}"
+                              SelectedItem="{Binding AlquilerSeleccionado}"
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True"
+                              CanUserAddRows="False"
+                              BorderBrush="#222222"
+                              BorderThickness="1.5">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Alquiler #" Binding="{Binding Id}" Width="80" />
+                            <DataGridTextColumn Header="Entrega" Binding="{Binding FechaEntrega, StringFormat='dd/MM/yyyy'}" Width="105" />
+                            <DataGridTextColumn Header="Prevista" Binding="{Binding FechaDevolucionPrevista, StringFormat='dd/MM/yyyy'}" Width="105" />
+                            <DataGridTextColumn Header="Estado" Binding="{Binding Estado}" Width="90" />
+                            <DataGridTextColumn Header="Total" Binding="{Binding Total, StringFormat='C2'}" Width="*" />
+                        </DataGrid.Columns>
+                    </DataGrid>
 
                     <Border Grid.Column="2"
                             BorderBrush="#222222"
                             BorderThickness="1.5"
                             CornerRadius="10"
                             Padding="12">
-                        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                        <StackPanel>
                             <TextBlock Text="Detalle / Selección"
-                                       FontWeight="SemiBold"
+                                       FontWeight="Bold"
+                                       HorizontalAlignment="Center"
+                                       Margin="0,0,0,6" />
+                            <TextBlock Text="{Binding AlquilerDetalleId, StringFormat='Detalle ID: {0}'}"
                                        HorizontalAlignment="Center"
                                        Margin="0,0,0,4" />
                             <TextBlock Text="{Binding TotalCargoRetraso, StringFormat='Cargo: {0:C2}'}"
-                                       HorizontalAlignment="Center" />
+                                       HorizontalAlignment="Center"
+                                       FontWeight="SemiBold"
+                                       Margin="0,0,0,8" />
+
+                            <ItemsControl ItemsSource="{Binding AlquilerSeleccionado.Detalles}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border BorderBrush="#CCCCCC"
+                                                BorderThickness="0,0,0,1"
+                                                Padding="0,4">
+                                            <StackPanel>
+                                                <TextBlock Text="{Binding Id, StringFormat='Detalle #{0}'}" FontWeight="SemiBold" />
+                                                <TextBlock Text="{Binding Cantidad, StringFormat='Alquilado: {0}'}" FontSize="12" />
+                                                <TextBlock Text="{Binding CantidadDevuelta, StringFormat='Devuelto: {0}'}" FontSize="12" />
+                                            </StackPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
                         </StackPanel>
                     </Border>
                 </Grid>

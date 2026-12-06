@@ -1,14 +1,17 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Threading;
+using System.Threading.Tasks;
 using ProyectoFinalGrupo3.DTO;
+using ProyectoFinalGrupo3.Models;
 using ProyectoFinalGrupo3.Repositories;
 
 namespace ProyectoFinalGrupo3.Services
 {
-     public class DevolucionService : IDevolucionService
+    public class DevolucionService : IDevolucionService
     {
-        private readonly decimal PorcentajeRecargo = 0.20m;
+        private const decimal PorcentajeRecargo = 0.20m;
         private readonly IDevolucionRepository _devolucionRepository;
 
         public DevolucionService(IDevolucionRepository devolucionRepository)
@@ -59,6 +62,12 @@ namespace ProyectoFinalGrupo3.Services
                 throw new ArgumentException("La cantidad devuelta debe ser un entero positivo.", nameof(solicitud));
 
             return await _devolucionRepository.RegistrarDevolucionAtomicaAsync(solicitud, cancellationToken);
+        }
+
+        public async Task<IReadOnlyList<Alquiler>> ObtenerAlquileresPendientesAsync(
+            CancellationToken cancellationToken = default)
+        {
+            return await _devolucionRepository.ObtenerAlquileresPendientesAsync(cancellationToken);
         }
     }
 }

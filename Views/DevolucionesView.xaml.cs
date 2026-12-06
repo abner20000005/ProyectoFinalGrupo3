@@ -10,6 +10,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using ProyectoFinalGrupo3.ViewModels;
 
 namespace ProyectoFinalGrupo3.Views
 {
@@ -18,9 +19,20 @@ namespace ProyectoFinalGrupo3.Views
     /// </summary>
     public partial class DevolucionesView : UserControl
     {
-        public DevolucionesView()
+        private readonly DevolucionesViewModel _viewModel;
+
+        public DevolucionesView(DevolucionesViewModel viewModel)
         {
             InitializeComponent();
+            _viewModel = viewModel;
+            DataContext = _viewModel;
+            Loaded += OnLoaded;
+        }
+
+        private async void OnLoaded(object sender, RoutedEventArgs e)
+        {
+            Loaded -= OnLoaded;
+            await _viewModel.CargarAlquileresCommand.ExecuteAsync(null);
         }
     }
 }

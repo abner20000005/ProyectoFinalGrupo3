@@ -1,6 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text;
+using System.Threading;
+using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
 using ProyectoFinalGrupo3.Data;
 using ProyectoFinalGrupo3.DTO;
@@ -10,12 +13,26 @@ namespace ProyectoFinalGrupo3.Repositories
 {
     public class DevolucionRepository : IDevolucionRepository
     {
-        // Reemplaza InventarioDbContext por el nombre exacto de tu DbContext si es distinto
         private readonly IDbContextFactory<AlquilerDbContext> _contextFactory;
 
         public DevolucionRepository(IDbContextFactory<AlquilerDbContext> contextFactory)
         {
             _contextFactory = contextFactory;
+        }
+
+        public async Task<IReadOnlyList<Alquiler>> ObtenerAlquileresPendientesAsync(
+            CancellationToken cancellationToken = default)
+        {
+            await using var context = await _contextFactory.CreateDbContextAsync(cancellationToken);
+
+            return await context.Alquileres
+                .AsNoTracking()
+                .Include(a => a.Cliente)
+                .Include(a => a.Detalles)
+                    .ThenInclude(d => d.Equipo)
+                .Where(a => a.Detalles.Any(d => d.Cantidad > d.CantidadDevuelta))
+                .OrderByDescending(a => a.FechaEntrega)
+                .ToListAsync(cancellationToken);
         }
 
         public async Task<ResultadoDevolucionDto> RegistrarDevolucionAtomicaAsync(
@@ -98,13 +115,9 @@ namespace ProyectoFinalGrupo3.Repositories
                 DevolucionId = devolucion.Id,
                 AlquilerId = devolucion.AlquilerId,
                 AlquilerDetalleId = detalle.Id,
-               // EquipoId = detalle.EquipoId,
-                //NombreEquipo = detalle.Equipo.Nombre,
                 CantidadDevuelta = solicitud.CantidadDevuelta,
                 CantidadPendienteRestante = unidadesPendientesRestantes,
-              //  CantidadDisponibleActual = detalle.Equipo.CantidadDisponible,
                 DiasRetraso = diasRetraso,
-               // TarifaDiariaAplicada = tarifaDiaria,
                 CargoRetraso = cargoRetraso,
                 TotalCargoRetraso = devolucion.TotalCargoRetraso,
                 DesgloseRetraso = desglose,
