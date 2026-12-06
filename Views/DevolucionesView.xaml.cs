@@ -26,7 +26,7 @@ namespace ProyectoFinalGrupo3.Views
             InitializeComponent();
             _viewModel = viewModel;
             DataContext = _viewModel;
-            Loaded += OnLoaded;
+            Loaded += OnLoaded; //Evita cargas duplicadas innecesarias,Evita fugas de memoria o suscripciones repetidas
         }
 
         private async void OnLoaded(object sender, RoutedEventArgs e)

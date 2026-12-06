@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
@@ -62,17 +61,18 @@ namespace ProyectoFinalGrupo3.Repositories
             if (diasRetraso < 0)
                 diasRetraso = 0;
 
-            int unidadesPendientesRestantes = pendienteActual - solicitud.CantidadDevuelta;
             decimal tarifaDiaria = detalle.TarifaDiaria;
 
-            // 20% de la tarifa diaria por unidad pendiente por cada día entero de retraso
+            // 20% de la tarifa diaria por cada unidad pendiente por cada día entero de retraso
             decimal cargoRetraso = Math.Round(
-                diasRetraso * unidadesPendientesRestantes * (tarifaDiaria * 0.20m),
+                diasRetraso * pendienteActual * (tarifaDiaria * 0.20m),
                 2,
                 MidpointRounding.AwayFromZero);
 
             if (cargoRetraso < 0m)
                 cargoRetraso = 0m;
+
+            int unidadesPendientesRestantes = pendienteActual - solicitud.CantidadDevuelta;
 
             // Actualizar cantidades en AlquilerDetalle y stock disponible en Equipo
             detalle.CantidadDevuelta += solicitud.CantidadDevuelta;
@@ -108,7 +108,7 @@ namespace ProyectoFinalGrupo3.Repositories
             await transaction.CommitAsync(cancellationToken);
 
             string desglose =
-                $"{diasRetraso} día(s) de retraso × {unidadesPendientesRestantes} unidad(es) pendiente(s) × 20% de {tarifaDiaria:C2} = {cargoRetraso:C2}";
+                $"{diasRetraso} día(s) de retraso × {pendienteActual} unidad(es) pendiente(s) × 20% de {tarifaDiaria:C2} = {cargoRetraso:C2}";
 
             return new ResultadoDevolucionDto
             {

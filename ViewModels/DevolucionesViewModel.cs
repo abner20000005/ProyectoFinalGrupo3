@@ -57,6 +57,51 @@ public sealed partial class DevolucionesViewModel : ObservableObject
             int pendiente = primerDetallePendiente.Cantidad - primerDetallePendiente.CantidadDevuelta;
             CantidadDevuelta = pendiente > 0 ? 1 : 0;
         }
+
+        RecalcularPrevisualizacionCargo();
+    }
+
+    partial void OnAlquilerDetalleIdChanged(int value)
+    {
+        RecalcularPrevisualizacionCargo();
+    }
+
+    partial void OnCantidadDevueltaChanged(int value)
+    {
+        RecalcularPrevisualizacionCargo();
+    }
+
+    partial void OnFechaDevolucionChanged(DateTime value)
+    {
+        RecalcularPrevisualizacionCargo();
+    }
+
+    private void RecalcularPrevisualizacionCargo()
+    {
+        var alquiler = AlquilerSeleccionado
+            ?? Alquileres.FirstOrDefault(a => a.Detalles.Any(d => d.Id == AlquilerDetalleId));
+
+        var detalle = alquiler?.Detalles.FirstOrDefault(d => d.Id == AlquilerDetalleId);
+
+        if (alquiler is null || detalle is null)
+        {
+            TotalCargoRetraso = 0m;
+            DesgloseRetraso = string.Empty;
+            return;
+        }
+
+        int unidadesPendientes = detalle.Cantidad - detalle.CantidadDevuelta;
+        if (unidadesPendientes < 0)
+            unidadesPendientes = 0;
+
+        var (_, cargo, desglose) = _devolucionService.CalcularCargoRetraso(
+            alquiler.FechaDevolucionPrevista,
+            FechaDevolucion,
+            unidadesPendientes,
+            detalle.TarifaDiaria);
+
+        TotalCargoRetraso = cargo;
+        DesgloseRetraso = desglose;
     }
 
     [RelayCommand]
@@ -75,11 +120,15 @@ public sealed partial class DevolucionesViewModel : ObservableObject
 
             if (Alquileres.Count == 0)
             {
+                AlquilerSeleccionado = null;
+                TotalCargoRetraso = 0m;
+                DesgloseRetraso = string.Empty;
                 MensajeEstado = "No hay alquileres pendientes de devolución.";
             }
-            else if (AlquilerSeleccionado is null)
+            else
             {
                 AlquilerSeleccionado = Alquileres.FirstOrDefault();
+                RecalcularPrevisualizacionCargo();
             }
         }
         catch (Exception ex)
@@ -114,7 +163,7 @@ public sealed partial class DevolucionesViewModel : ObservableObject
 
             TotalCargoRetraso = resultado.CargoRetraso;
             DesgloseRetraso = resultado.DesgloseRetraso ?? $"Cargo por retraso: {resultado.CargoRetraso:C2}";
-            MensajeEstado = $"Devolución #{resultado.DevolucionId} registrada. Pendiente: {resultado.CantidadPendienteRestante}.";
+            MensajeEstado = $"Devolución #{resultado.DevolucionId} registrada. Estado: {resultado.EstadoAlquiler}. Pendiente: {resultado.CantidadPendienteRestante}.";
 
             AlquilerSeleccionado = null;
             await CargarAlquileresAsync();
@@ -128,6 +177,7 @@ public sealed partial class DevolucionesViewModel : ObservableObject
             IsBusy = false;
         }
     }
+
     [RelayCommand]
     private void LimpiarCampos()
     {
