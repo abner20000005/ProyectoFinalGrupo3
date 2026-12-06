@@ -2,6 +2,12 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
+    <UserControl.Resources>
+        <SolidColorBrush x:Key="NavyBrush" Color="#0B2545" />
+        <SolidColorBrush x:Key="NavyHoverBrush" Color="#133B6B" />
+        <SolidColorBrush x:Key="NavyPressedBrush" Color="#07182E" />
+    </UserControl.Resources>
+
     <Grid Background="#F4F6F8" Margin="18">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -11,7 +17,7 @@
 
         <!-- Encabezado de la pantalla -->
         <Border Grid.Row="0"
-                Background="#0B2545"
+                Background="{StaticResource NavyBrush}"
                 CornerRadius="6"
                 Padding="16"
                 Margin="0,0,0,14">
@@ -59,6 +65,11 @@
                             Command="{Binding ExportarPeriodoPdfCommand}"
                             Padding="12,8"
                             FontWeight="SemiBold"
+                            Foreground="White"
+                            Background="{StaticResource NavyHoverBrush}"
+                            BorderBrush="White"
+                            BorderThickness="1.5"
+                            Cursor="Hand"
                             VerticalAlignment="Bottom"/>
                 </StackPanel>
             </Grid>
@@ -126,11 +137,23 @@
                         <Button Content="Agregar equipo"
                                 Command="{Binding AgregarEquipoCommand}"
                                 Padding="10"
-                                Margin="0,0,0,8"/>
+                                Margin="0,0,0,8"
+                                FontWeight="SemiBold"
+                                Foreground="White"
+                                Background="{StaticResource NavyHoverBrush}"
+                                BorderBrush="White"
+                                BorderThickness="1.5"
+                                Cursor="Hand"/>
 
                         <Button Content="Quitar línea seleccionada"
                                 Command="{Binding QuitarEquipoCommand}"
-                                Padding="10"/>
+                                Padding="10"
+                                FontWeight="SemiBold"
+                                Foreground="White"
+                                Background="{StaticResource NavyHoverBrush}"
+                                BorderBrush="White"
+                                BorderThickness="1.5"
+                                Cursor="Hand"/>
                     </StackPanel>
                 </ScrollViewer>
             </Border>
@@ -206,17 +229,34 @@
                     <Button Content="PDF Último"
                             Command="{Binding ExportarUltimoAlquilerPdfCommand}"
                             Padding="12,8"
-                            Margin="0,0,8,0"/>
+                            Margin="0,0,8,0"
+                            FontWeight="SemiBold"
+                            Foreground="White"
+                            Background="{StaticResource NavyHoverBrush}"
+                            BorderBrush="White"
+                            BorderThickness="1.5"
+                            Cursor="Hand"/>
 
                     <Button Content="Limpiar"
                             Command="{Binding LimpiarFormularioCommand}"
                             Padding="14,8"
-                            Margin="0,0,8,0"/>
+                            Margin="0,0,8,0"
+                            FontWeight="SemiBold"
+                            Foreground="White"
+                            Background="{StaticResource NavyHoverBrush}"
+                            BorderBrush="White"
+                            BorderThickness="1.5"
+                            Cursor="Hand"/>
 
                     <Button Content="Confirmar alquiler"
                             Command="{Binding ConfirmarAlquilerCommand}"
                             Padding="14,8"
-                            FontWeight="SemiBold"/>
+                            FontWeight="SemiBold"
+                            Foreground="White"
+                            Background="{StaticResource NavyHoverBrush}"
+                            BorderBrush="White"
+                            BorderThickness="1.5"
+                            Cursor="Hand"/>
                 </StackPanel>
             </Grid>
         </Border>
