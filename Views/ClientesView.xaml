@@ -1,58 +1,56 @@
-﻿<Window x:Class="ProyectoFinalGrupo3.Views.ClientesView"
-        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Clientes"
-        Height="550"
-        Width="950"
-        WindowStartupLocation="CenterScreen"
-        Background="#F1F4F8">
+﻿<UserControl x:Class="ProyectoFinalGrupo3.Views.ClientesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:ProyectoFinalGrupo3.ViewModels"
+             xmlns:views="clr-namespace:ProyectoFinalGrupo3.Views"
+             Background="#F1F4F8">
 
-    <Window.Resources>
+    <UserControl.Resources>
 
-        <Style TargetType="Button">
+        <DataTemplate DataType="{x:Type vm:ClienteEditorViewModel}">
+            <views:ClienteEditorView/>
+        </DataTemplate>
+
+        <!-- Botones azules -->
+        <Style x:Key="BlueButtonStyle" TargetType="Button">
             <Setter Property="Background" Value="#102D4F"/>
             <Setter Property="Foreground" Value="White"/>
-            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
             <Setter Property="FontSize" Value="13"/>
-            <Setter Property="Padding" Value="16,9"/>
-            <Setter Property="Margin" Value="5"/>
-            <Setter Property="BorderBrush" Value="#102D4F"/>
-            <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="14,8"/>
+            <Setter Property="Margin" Value="5,0,0,0"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
-                        <Border x:Name="ButtonBorder"
+                        <Border x:Name="Fondo"
                                 Background="{TemplateBinding Background}"
-                                BorderBrush="{TemplateBinding BorderBrush}"
-                                BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="6"
+                                CornerRadius="7"
                                 Padding="{TemplateBinding Padding}">
-                            <ContentPresenter
-                                HorizontalAlignment="Center"
-                                VerticalAlignment="Center"/>
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
                         </Border>
 
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="ButtonBorder"
+                                <Setter TargetName="Fondo"
                                         Property="Background"
-                                        Value="#1C4775"/>
-                                <Setter TargetName="ButtonBorder"
-                                        Property="BorderBrush"
-                                        Value="#1C4775"/>
+                                        Value="#1B4978"/>
                             </Trigger>
 
                             <Trigger Property="IsPressed" Value="True">
-                                <Setter TargetName="ButtonBorder"
+                                <Setter TargetName="Fondo"
                                         Property="Background"
-                                        Value="#0A2038"/>
+                                        Value="#081F38"/>
                             </Trigger>
 
                             <Trigger Property="IsEnabled" Value="False">
-                                <Setter TargetName="ButtonBorder"
-                                        Property="Opacity"
-                                        Value="0.5"/>
+                                <Setter TargetName="Fondo"
+                                        Property="Background"
+                                        Value="#AAB7C5"/>
+                                <Setter Property="Foreground"
+                                        Value="#E8EDF3"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -60,118 +58,192 @@
             </Setter>
         </Style>
 
-        <Style TargetType="DataGridColumnHeader">
-            <Setter Property="Background" Value="#102D4F"/>
-            <Setter Property="Foreground" Value="White"/>
-            <Setter Property="FontWeight" Value="Bold"/>
-            <Setter Property="Padding" Value="10"/>
+        <!-- Botón secundario -->
+        <Style x:Key="LightBlueButtonStyle"
+               TargetType="Button"
+               BasedOn="{StaticResource BlueButtonStyle}">
+            <Setter Property="Background" Value="#DCE9F6"/>
+            <Setter Property="Foreground" Value="#102D4F"/>
         </Style>
 
-    </Window.Resources>
+    </UserControl.Resources>
 
-    <Grid Margin="16">
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="*"/>
-        </Grid.RowDefinitions>
+    <Grid>
 
-        <!-- Encabezado -->
-        <Border Grid.Row="0"
-                Background="#102D4F"
-                CornerRadius="8"
-                Padding="18"
-                Margin="0,0,0,15">
+        <!-- LISTADO -->
+        <Grid x:Name="PanelListado" Margin="16">
 
-            <StackPanel>
-                <TextBlock Text="Gestión de Clientes"
-                           FontSize="25"
-                           FontWeight="Bold"
-                           Foreground="White"/>
+            <Grid.Style>
+                <Style TargetType="Grid">
+                    <Setter Property="Visibility" Value="Visible"/>
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding MostrarEditor}" Value="True">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Grid.Style>
 
-                <TextBlock Text="Registre, edite y administre los clientes del sistema."
-                           FontSize="13"
-                           Foreground="White"
-                           Margin="0,5,0,0"/>
-            </StackPanel>
-        </Border>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
 
-        <!-- Botones de administración -->
-        <WrapPanel Grid.Row="1" Margin="0,0,0,12">
+            <!-- ENCABEZADO -->
+            <Border Grid.Row="0"
+                    Background="#102D4F"
+                    CornerRadius="10"
+                    Padding="20"
+                    Margin="0,0,0,16">
 
-            <Button x:Name="btnNuevo"
-                    Content="Nuevo"
-                    Width="110"
-                    Height="42"
-                    Click="btnNuevo_Click"/>
+                <StackPanel>
+                    <TextBlock Text="Gestión de Clientes"
+                               FontSize="25"
+                               FontWeight="Bold"
+                               Foreground="White"/>
 
-            <Button x:Name="btnEditar"
-                    Content="Editar"
-                    Width="110"
-                    Height="42"
-                    Click="btnEditar_Click"/>
+                    <TextBlock Text="Registre, edite y administre los clientes del sistema."
+                               FontSize="13"
+                               Foreground="#DCE9F6"
+                               Margin="0,5,0,0"/>
+                </StackPanel>
+            </Border>
 
-            <Button x:Name="btnDesactivar"
-                    Content="Desactivar"
-                    Width="125"
-                    Height="42"
-                    Click="btnDesactivar_Click"/>
+            <!-- BUSCADOR Y BOTONES -->
+            <Grid Grid.Row="1" Margin="0,0,0,15">
 
-            <Button x:Name="btnActualizar"
-                    Content="Actualizar"
-                    Width="125"
-                    Height="42"
-                    Click="btnActualizar_Click"/>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
 
-        </WrapPanel>
+                <StackPanel Grid.Column="0"
+                            Orientation="Horizontal"
+                            VerticalAlignment="Center">
 
-        <!-- Tabla de clientes -->
-        <Border Grid.Row="2"
-                Background="White"
-                BorderBrush="#E1E6ED"
-                BorderThickness="1"
-                CornerRadius="8"
-                Padding="12">
+                    <TextBox Text="{Binding TextoBusqueda, UpdateSourceTrigger=PropertyChanged}"
+                             Width="270"
+                             Height="40"
+                             FontSize="13"
+                             Padding="10"
+                             VerticalContentAlignment="Center"
+                             Background="White"
+                             BorderBrush="#B9CDE2"
+                             BorderThickness="1"
+                             ToolTip="Buscar por nombre, identidad, teléfono o correo"/>
 
-            <DataGrid x:Name="dgClientes"
-                      AutoGenerateColumns="False"
-                      IsReadOnly="True"
-                      SelectionMode="Single"
-                      CanUserAddRows="False"
-                      HeadersVisibility="Column"
-                      GridLinesVisibility="Horizontal"
-                      RowBackground="White"
-                      AlternatingRowBackground="#F1F4F8"
-                      BorderThickness="0">
+                    <Button Content="Limpiar"
+                            Width="90"
+                            Height="40"
+                            Style="{StaticResource LightBlueButtonStyle}"
+                            Command="{Binding LimpiarFiltroCommand}"/>
+                </StackPanel>
 
-                <DataGrid.Columns>
-                    <DataGridTextColumn Header="ID"
-                                        Binding="{Binding Id}"
-                                        Width="60"/>
+                <StackPanel Grid.Column="1"
+                            Orientation="Horizontal"
+                            VerticalAlignment="Center">
 
-                    <DataGridTextColumn Header="Nombre"
-                                        Binding="{Binding Nombre}"
-                                        Width="*"/>
+                    <Button Content="＋ Nuevo"
+                            Width="100"
+                            Height="40"
+                            Style="{StaticResource BlueButtonStyle}"
+                            Command="{Binding NuevoCommand}"/>
 
-                    <DataGridTextColumn Header="Identidad"
-                                        Binding="{Binding Identidad}"
-                                        Width="150"/>
+                    <Button Content="✎ Editar"
+                            Width="100"
+                            Height="40"
+                            Style="{StaticResource BlueButtonStyle}"
+                            Command="{Binding EditarCommand}"/>
 
-                    <DataGridTextColumn Header="Teléfono"
-                                        Binding="{Binding Telefono}"
-                                        Width="130"/>
+                    <Button Content="Desactivar"
+                            Width="105"
+                            Height="40"
+                            Style="{StaticResource BlueButtonStyle}"
+                            Command="{Binding DesactivarCommand}"/>
 
-                    <DataGridTextColumn Header="Correo"
-                                        Binding="{Binding Correo}"
-                                        Width="*"/>
+                    <Button Content="↻ Actualizar"
+                            Width="110"
+                            Height="40"
+                            Style="{StaticResource BlueButtonStyle}"
+                            Command="{Binding CargarClientesCommand}"/>
+                </StackPanel>
+            </Grid>
 
-                    <DataGridCheckBoxColumn Header="Activo"
-                                            Binding="{Binding Activo}"
-                                            Width="80"/>
-                </DataGrid.Columns>
+            <!-- TABLA -->
+            <Border Grid.Row="2"
+                    Background="White"
+                    BorderBrush="#D5E0EC"
+                    BorderThickness="1"
+                    CornerRadius="9"
+                    Padding="12">
 
-            </DataGrid>
-        </Border>
+                <DataGrid ItemsSource="{Binding ClientesFiltrados}"
+                          SelectedItem="{Binding ClienteSeleccionado, Mode=TwoWay}"
+                          AutoGenerateColumns="False"
+                          IsReadOnly="True"
+                          SelectionMode="Single"
+                          CanUserAddRows="False"
+                          HeadersVisibility="Column"
+                          GridLinesVisibility="Horizontal"
+                          RowBackground="White"
+                          AlternatingRowBackground="#F1F5FA"
+                          BorderThickness="0">
+
+                    <DataGrid.ColumnHeaderStyle>
+                        <Style TargetType="DataGridColumnHeader">
+                            <Setter Property="Background" Value="#102D4F"/>
+                            <Setter Property="Foreground" Value="White"/>
+                            <Setter Property="FontWeight" Value="SemiBold"/>
+                            <Setter Property="Padding" Value="10"/>
+                            <Setter Property="Height" Value="38"/>
+                        </Style>
+                    </DataGrid.ColumnHeaderStyle>
+
+                    <DataGrid.Columns>
+
+                        <DataGridTextColumn Header="ID"
+                                            Binding="{Binding Id}"
+                                            Width="60"/>
+
+                        <DataGridTextColumn Header="Nombre"
+                                            Binding="{Binding Nombre}"
+                                            Width="*"/>
+
+                        <DataGridTextColumn Header="Identidad"
+                                            Binding="{Binding Identidad}"
+                                            Width="150"/>
+
+                        <DataGridTextColumn Header="Teléfono"
+                                            Binding="{Binding Telefono}"
+                                            Width="130"/>
+
+                        <DataGridTextColumn Header="Correo"
+                                            Binding="{Binding Correo}"
+                                            Width="*"/>
+
+                        <DataGridCheckBoxColumn Header="Activo"
+                                                Binding="{Binding Activo}"
+                                                Width="80"/>
+
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Border>
+        </Grid>
+
+        <!-- FORMULARIO -->
+        <ContentControl Content="{Binding EditorActual}">
+            <ContentControl.Style>
+                <Style TargetType="ContentControl">
+                    <Setter Property="Visibility" Value="Collapsed"/>
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding MostrarEditor}" Value="True">
+                            <Setter Property="Visibility" Value="Visible"/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </ContentControl.Style>
+        </ContentControl>
 
     </Grid>
-</Window>
+</UserControl>
