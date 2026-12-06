@@ -1,9 +1,12 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Microsoft.Win32;
 using ProyectoFinalGrupo3.DTO;
 using ProyectoFinalGrupo3.Services;
 using System;
 using System.Collections.ObjectModel;
+using System.Diagnostics;
+using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 
@@ -14,6 +17,10 @@ namespace ProyectoFinalGrupo3.ViewModels
         private readonly IAlquilerService _alquilerService;
         private readonly IClienteService _clienteService;
         private readonly IEquipoService _equipoService;
+        private readonly IReporteService _reporteService;
+        private readonly IPdfAlquilerService _pdfAlquilerService;
+
+        private int _ultimoAlquilerId;
 
         // Datos que se muestran en los selectores de la pantalla.
         public ObservableCollection<ClienteDto> Clientes { get; } = new();
@@ -41,6 +48,12 @@ namespace ProyectoFinalGrupo3.ViewModels
         private DateTime? fechaDevolucionPrevista = DateTime.Today;
 
         [ObservableProperty]
+        private DateTime fechaDesdePeriodo = DateTime.Today.AddMonths(-1);
+
+        [ObservableProperty]
+        private DateTime fechaHastaPeriodo = DateTime.Today;
+
+        [ObservableProperty]
         private string mensajeEstado = "Cargando clientes y equipos...";
 
         [ObservableProperty]
@@ -61,11 +74,15 @@ namespace ProyectoFinalGrupo3.ViewModels
         public AlquileresViewModel(
             IAlquilerService alquilerService,
             IClienteService clienteService,
-            IEquipoService equipoService)
+            IEquipoService equipoService,
+            IReporteService reporteService,
+            IPdfAlquilerService pdfAlquilerService)
         {
             _alquilerService = alquilerService;
             _clienteService = clienteService;
             _equipoService = equipoService;
+            _reporteService = reporteService;
+            _pdfAlquilerService = pdfAlquilerService;
 
             // Carga los datos iniciales para llenar los selectores.
             _ = CargarDatosAsync();
@@ -220,6 +237,8 @@ namespace ProyectoFinalGrupo3.ViewModels
                             }).ToList()
                     });
 
+                _ultimoAlquilerId = resultado.Id;
+
                 MensajeEstado =
                     $"Alquiler #{resultado.Id} registrado. Total: {resultado.Total:C2}.";
 
@@ -252,6 +271,106 @@ namespace ProyectoFinalGrupo3.ViewModels
 
             ActualizarTotales();
             MensajeEstado = "Formulario limpio.";
+        }
+
+        [RelayCommand]
+        private async Task ExportarPeriodoPdfAsync()
+        {
+            if (IsBusy)
+                return;
+
+            var dialog = new SaveFileDialog
+            {
+                Title = "Guardar Reporte de Período en PDF",
+                Filter = "Archivo PDF (*.pdf)|*.pdf",
+                FileName = $"Reporte_Alquileres_{FechaDesdePeriodo:yyyyMMdd}_{FechaHastaPeriodo:yyyyMMdd}.pdf"
+            };
+
+            if (dialog.ShowDialog() != true)
+                return;
+
+            try
+            {
+                IsBusy = true;
+
+                var reporte = await _reporteService.ObtenerReportePeriodoAsync(
+                    FechaDesdePeriodo,
+                    FechaHastaPeriodo);
+
+                var bytes = _pdfAlquilerService.GenerarPeriodo(reporte);
+                await File.WriteAllBytesAsync(dialog.FileName, bytes);
+
+                Process.Start(new ProcessStartInfo
+                {
+                    FileName = dialog.FileName,
+                    UseShellExecute = true
+                });
+
+                MensajeEstado =
+                    $"PDF generado ({reporte.CantidadAlquileres} alquileres, Total: {reporte.TotalFacturado:C2}).";
+            }
+            catch (Exception ex)
+            {
+                MensajeEstado = $"No se pudo generar el PDF: {ex.Message}";
+            }
+            finally
+            {
+                IsBusy = false;
+            }
+        }
+
+        [RelayCommand]
+        private async Task ExportarUltimoAlquilerPdfAsync()
+        {
+            if (IsBusy)
+                return;
+
+            if (_ultimoAlquilerId <= 0)
+            {
+                MensajeEstado = "Primero confirma un alquiler para generar su PDF.";
+                return;
+            }
+
+            var dialog = new SaveFileDialog
+            {
+                Title = "Guardar Comprobante de Alquiler en PDF",
+                Filter = "Archivo PDF (*.pdf)|*.pdf",
+                FileName = $"Alquiler_{_ultimoAlquilerId}.pdf"
+            };
+
+            if (dialog.ShowDialog() != true)
+                return;
+
+            try
+            {
+                IsBusy = true;
+
+                var alquiler = await _reporteService.ObtenerAlquilerAsync(_ultimoAlquilerId);
+                if (alquiler is null)
+                {
+                    MensajeEstado = "No se encontró el alquiler para exportar.";
+                    return;
+                }
+
+                var bytes = _pdfAlquilerService.GenerarAlquiler(alquiler);
+                await File.WriteAllBytesAsync(dialog.FileName, bytes);
+
+                Process.Start(new ProcessStartInfo
+                {
+                    FileName = dialog.FileName,
+                    UseShellExecute = true
+                });
+
+                MensajeEstado = $"PDF del alquiler #{_ultimoAlquilerId} generado.";
+            }
+            catch (Exception ex)
+            {
+                MensajeEstado = $"No se pudo generar el PDF: {ex.Message}";
+            }
+            finally
+            {
+                IsBusy = false;
+            }
         }
 
         // Recalcula el subtotal de cada línea cuando cambian las fechas.

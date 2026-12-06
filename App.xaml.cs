@@ -1,4 +1,8 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using System.Configuration;
+using System.Data;
+using System.Windows;
+using DocumentFormat.OpenXml.Office2016.Drawing.ChartDrawing;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
@@ -7,9 +11,6 @@ using ProyectoFinalGrupo3.Repositories;
 using ProyectoFinalGrupo3.Services;
 using ProyectoFinalGrupo3.ViewModels;
 using ProyectoFinalGrupo3.Views;
-using System.Configuration;
-using System.Data;
-using System.Windows;
 
 namespace ProyectoFinalGrupo3
 {
@@ -21,6 +22,8 @@ namespace ProyectoFinalGrupo3
         private readonly IHost _host;
         public App()
         {
+            QuestPDF.Settings.License = QuestPDF.Infrastructure.LicenseType.Community;
+
             var builder = Host.CreateApplicationBuilder();
             builder.Services.AddDbContextFactory<AlquilerDbContext>(o => o.UseSqlServer(builder.Configuration.GetConnectionString("Alquiler")));
             builder.Services.AddTransient<MainWindow>();
@@ -58,6 +61,9 @@ namespace ProyectoFinalGrupo3
             // Módulo de alquileres
             builder.Services.AddSingleton<IAlquilerRepository, SqlAlquilerRepository>();
             builder.Services.AddSingleton<IAlquilerService, AlquilerService>();
+            builder.Services.AddScoped<IAlquilerReporteRepository, AlquilerReporteRepository>();
+            builder.Services.AddScoped<IReporteService, ReporteService>();
+            builder.Services.AddTransient<IPdfAlquilerService, PdfAlquilerService>();
 
             // Pantalla de alquileres
             builder.Services.AddTransient<AlquileresViewModel>();

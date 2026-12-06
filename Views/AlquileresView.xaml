@@ -15,15 +15,53 @@
                 CornerRadius="6"
                 Padding="16"
                 Margin="0,0,0,14">
-            <StackPanel>
-                <TextBlock Text="Registro de alquileres"
-                           Foreground="White"
-                           FontSize="23"
-                           FontWeight="SemiBold"/>
-                <TextBlock Text="Selecciona cliente, fechas y equipos."
-                           Foreground="#D6E2F0"
-                           Margin="0,4,0,0"/>
-            </StackPanel>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="Registro de alquileres"
+                               Foreground="White"
+                               FontSize="23"
+                               FontWeight="SemiBold"/>
+                    <TextBlock Text="Selecciona cliente, fechas y equipos."
+                               Foreground="#D6E2F0"
+                               Margin="0,4,0,0"/>
+                </StackPanel>
+
+                <!-- Filtros y exportación PDF agregada por período -->
+                <StackPanel Grid.Column="1"
+                            Orientation="Horizontal"
+                            VerticalAlignment="Center">
+                    <StackPanel Margin="0,0,8,0">
+                        <TextBlock Text="Desde"
+                                   Foreground="#D6E2F0"
+                                   FontSize="11"
+                                   Margin="0,0,0,2"/>
+                        <DatePicker SelectedDate="{Binding FechaDesdePeriodo}"
+                                    SelectedDateFormat="Short"
+                                    Padding="4"/>
+                    </StackPanel>
+
+                    <StackPanel Margin="0,0,10,0">
+                        <TextBlock Text="Hasta"
+                                   Foreground="#D6E2F0"
+                                   FontSize="11"
+                                   Margin="0,0,0,2"/>
+                        <DatePicker SelectedDate="{Binding FechaHastaPeriodo}"
+                                    SelectedDateFormat="Short"
+                                    Padding="4"/>
+                    </StackPanel>
+
+                    <Button Content="PDF Período"
+                            Command="{Binding ExportarPeriodoPdfCommand}"
+                            Padding="12,8"
+                            FontWeight="SemiBold"
+                            VerticalAlignment="Bottom"/>
+                </StackPanel>
+            </Grid>
         </Border>
 
         <!-- Formulario y lista de equipos -->
@@ -165,6 +203,11 @@
 
                 <StackPanel Grid.Column="2"
                             Orientation="Horizontal">
+                    <Button Content="PDF Último"
+                            Command="{Binding ExportarUltimoAlquilerPdfCommand}"
+                            Padding="12,8"
+                            Margin="0,0,8,0"/>
+
                     <Button Content="Limpiar"
                             Command="{Binding LimpiarFormularioCommand}"
                             Padding="14,8"
@@ -178,4 +221,4 @@
             </Grid>
         </Border>
     </Grid>
-    </UserControl>
+</UserControl>

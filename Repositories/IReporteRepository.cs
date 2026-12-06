@@ -7,9 +7,10 @@ namespace ProyectoFinalGrupo3.Repositories
 {
     public interface IReporteRepository
     {
-        Task<ReportePeriodoDto> ObtenerAlquileresPorPeriodoAsync(
-        DateTime fechaDesde,
-        DateTime fechaHasta,
-        CancellationToken cancellationToken = default);
+        Task<ReportePeriodoDto> ObtenerReportePeriodoAsync(
+             DateTime fechaDesde,
+             DateTime fechaHasta,
+             string? estadoFiltro = null,
+             CancellationToken cancellationToken = default);
     }
 }
