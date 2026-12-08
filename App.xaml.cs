@@ -81,7 +81,24 @@ namespace ProyectoFinalGrupo3
         private async void OnStartup(object sender, StartupEventArgs e)
         {
             await _host.StartAsync();
-            // La app abre el menú principal; cada pantalla se abre desde ahí
+
+            var connString = _host.Services
+                .GetRequiredService<IConfiguration>()
+                .GetConnectionString("Alquiler") ?? "(no configurada)";
+
+            var guiaBaseDatos =
+                "Configuración de base de datos en el entorno destino:\n\n" +
+                $"Cadena configurada (Alquiler): {connString}\n\n" +
+                "1. Asegure que SQL Server LocalDB (MSSQLLocalDB) o SQL Server esté disponible en este equipo.\n" +
+                "2. Ejecute el script 'deploy-alquiler.sql' para crear la base de datos y las tablas.\n" +
+                "3. Si cambia el servidor o nombre de BD, edite 'ConnectionStrings:Alquiler' en appsettings.json (junto al .exe) y reinicie.";
+
+            MessageBox.Show(
+                guiaBaseDatos,
+                "Configuración de base de datos",
+                MessageBoxButton.OK,
+                MessageBoxImage.Information);
+
             var main = _host.Services.GetRequiredService<MainWindow>();
             main.Show();
         }
