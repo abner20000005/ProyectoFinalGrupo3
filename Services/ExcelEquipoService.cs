@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using System.IO;
 
 namespace ProyectoFinalGrupo3.Services
 {
@@ -85,13 +86,25 @@ namespace ProyectoFinalGrupo3.Services
             {
                 var filas = new List<ImportacionesEquipoDto>();
 
-                using var libro = new XLWorkbook(ruta);
+                using var archivo = new FileStream(
+                    ruta,
+                    FileMode.Open,
+                    FileAccess.Read,
+                    FileShare.ReadWrite);
+
+                using var libro = new XLWorkbook(archivo);
 
                 var hoja = libro.Worksheets.FirstOrDefault();
 
                 if (hoja is null)
                     throw new InvalidOperationException(
                         "El libro no tiene hojas.");
+
+                // Verificar si la hoja está completamente vacía
+                if (hoja.IsEmpty())
+                {
+                    return filas;
+                }
 
                 var h1 = hoja.Cell(1, 1).GetString().Trim();
                 var h2 = hoja.Cell(1, 2).GetString().Trim();
@@ -105,8 +118,14 @@ namespace ProyectoFinalGrupo3.Services
                     h4 != "TarifaDiaria" ||
                     h5 != "CantidadTotal")
                 {
-                    throw new InvalidOperationException(
-                        "El archivo no tiene el formato correcto.");
+                    filas.Add(new ImportacionesEquipoDto
+                    {
+                        Fila = 1,
+                        Error = "El archivo no tiene el formato correcto. " +
+                                "Utilice la plantilla de importación de equipos."
+                    });
+
+                    return filas;
                 }
 
                 var ultimaFila = hoja.LastRowUsed()?.RowNumber() ?? 1;

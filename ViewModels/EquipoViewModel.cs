@@ -508,6 +508,21 @@ namespace ProyectoFinalGrupo3.ViewModels
                     return;
                 }
 
+                if (filas.Count == 1 &&
+                    filas[0].Fila == 1 &&
+                    !filas[0].EsValida)
+                {
+                    StatusMessage = "Formato de Excel incorrecto.";
+
+                    MessageBox.Show(
+                        filas[0].Error,
+                        "Importar Excel",
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Warning);
+
+                    return;
+                }
+
                 var resultado = await _equipoService.ImportarAsync(filas);
 
                 var registrados = resultado.Count(f => f.EsValida);
